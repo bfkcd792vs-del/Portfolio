@@ -27,20 +27,9 @@ const HeroSection = () => {
         <div className="flex flex-col justify-center pt-28 pb-16 md:py-0 z-[2]">
           {!isLoading && (
             <>
-              <motion.p
-                {...fadeUp(0.1)}
-                className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1.5 font-mono text-xs text-muted-foreground backdrop-blur"
-              >
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-                </span>
-                {t.hero.tagline}
-              </motion.p>
-
               <motion.h1
                 {...fadeUp(0.2)}
-                className="mt-6 font-display text-6xl sm:text-7xl lg:text-8xl leading-[0.95] tracking-tight text-foreground"
+                className="font-display text-6xl sm:text-7xl lg:text-8xl leading-[0.95] tracking-tight text-foreground"
               >
                 {first}
                 <br />

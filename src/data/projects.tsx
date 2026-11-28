@@ -302,6 +302,192 @@ const projects: Project[] = [
     },
   },
   {
+    id: "erp-pme",
+    src: `${BASE_PATH}/erp-pme/1.png`,
+    screenshots: ["1.png"],
+    skills: {
+      frontend: [PROJECT_SKILLS.tailwind],
+      backend: [PROJECT_SKILLS.python, PROJECT_SKILLS.docker],
+    },
+    fr: {
+      category: "ERP · en développement",
+      title: "ERP pour PME qui fabriquent à la commande",
+      summary: "Une interface de pilotage sur ERPNext : tableaux de bord par rôle, pages composables, agents IA qui préparent des brouillons validés par un humain.",
+      content: (
+        <Body>
+          <p>
+            Un ERP pour les PME qui fabriquent à la commande (1 à 20
+            utilisateurs), né du projet industriel ci-dessus : les PME de ce
+            type jonglent entre un chiffrage sous Excel, un outil de gestion et
+            des heures rarement relevées. L&apos;idée est de leur donner un seul
+            poste de pilotage, simple et dense.
+          </p>
+          <p>
+            <strong>Base.</strong> ERPNext v15 (fabrication, achats, stock,
+            comptabilité en partie double), que je ne modifie pas : tout passe
+            par une application dédiée, avec une interface Vue 3 et Frappe UI
+            sur une page unique de pilotage.
+          </p>
+          <p>
+            <strong>Pilotage.</strong> Tableaux de bord par rôle (direction,
+            production, ventes), pages composables que chacun organise par
+            blocs, plan de charge, planning des ordres, listes et fiches
+            denses, réglages sans code (champs, droits, impressions).
+          </p>
+          <p>
+            <strong>Passerelle.</strong> Import d&apos;un projet depuis l&apos;outil
+            de planification du projet industriel (devis, temps, plan de
+            charge) pour ne pas ressaisir les données.
+          </p>
+          <p>
+            <strong>Agents IA.</strong> Ils lisent les données et préparent des
+            brouillons (devis, commande fournisseur, ordre de fabrication).
+            Jamais de validation ni de paiement : un humain valide, et chaque
+            action est tracée.
+          </p>
+          <p>
+            Déploiement par Docker avec sauvegardes et HTTPS, démonstration sur
+            un atelier fictif, revue de sécurité et tests automatiques. Conçu et
+            piloté par moi, réalisé avec Claude Code par étapes.
+          </p>
+        </Body>
+      ),
+    },
+    en: {
+      category: "ERP · in development",
+      title: "ERP for make-to-order SMEs",
+      summary: "A control-room interface on top of ERPNext: role-based dashboards, composable pages, and AI agents that prepare drafts a human validates.",
+      content: (
+        <Body>
+          <p>
+            An ERP for make-to-order SMEs (1 to 20 users), born from the
+            industrial project above: companies like these juggle an Excel
+            costing file, a management tool and hours that are rarely
+            recorded. The goal is to give them a single, simple and dense
+            control room.
+          </p>
+          <p>
+            <strong>Foundation.</strong> ERPNext v15 (manufacturing,
+            purchasing, stock, double-entry accounting), left unmodified:
+            everything goes through a dedicated app, with a Vue 3 and Frappe
+            UI interface on a single control page.
+          </p>
+          <p>
+            <strong>Control room.</strong> Role-based dashboards (management,
+            production, sales), composable pages arranged block by block,
+            capacity plan, order scheduling, dense lists and records, and
+            no-code settings (fields, permissions, print formats).
+          </p>
+          <p>
+            <strong>Bridge.</strong> Import of a project from the industrial
+            project&apos;s planning tool (quotes, hours, capacity plan) to avoid
+            re-keying data.
+          </p>
+          <p>
+            <strong>AI agents.</strong> They read the data and prepare drafts
+            (quote, purchase order, work order). They never validate or pay:
+            a human validates, and every action is logged.
+          </p>
+          <p>
+            Docker deployment with backups and HTTPS, demo on a fictional
+            workshop, security review and automated tests. Designed and
+            directed by me, built with Claude Code step by step.
+          </p>
+        </Body>
+      ),
+    },
+  },
+  {
+    id: "garage-management",
+    src: `${BASE_PATH}/garage-management/1.png`,
+    screenshots: ["1.png"],
+    skills: {
+      frontend: [PROJECT_SKILLS.next, PROJECT_SKILLS.tailwind],
+      backend: [PROJECT_SKILLS.python, PROJECT_SKILLS.docker],
+    },
+    fr: {
+      category: "Logiciel métier · en développement",
+      title: "Logiciel de gestion pour garage automobile",
+      summary: "Atelier, devis, ordres de réparation, stock, planning et compta pour les petits garages, avec commande vocale.",
+      content: (
+        <Body>
+          <p>
+            Un logiciel tout-en-un pour les petits garages indépendants, né de
+            mon passé d&apos;apprenti en garage : j&apos;y ai vu des outils
+            lourds, éclatés ou mal adaptés. L&apos;objectif est de couvrir une
+            journée d&apos;atelier de bout en bout, testée sur un vrai garage.
+          </p>
+          <p>
+            <strong>Atelier.</strong> Fiches client et véhicule (plaque ou
+            VIN, historique), réception du véhicule, devis, ordre de
+            réparation signé, planning par mécanicien, commandes de pièces,
+            stock et facturation.
+          </p>
+          <p>
+            <strong>Comptabilité.</strong> Écritures, export FEC, rapprochement
+            bancaire, TVA, trésorerie à 30/60/90 jours, facture électronique.
+            Les règles fiscales restent à valider avec un comptable.
+          </p>
+          <p>
+            <strong>Véhicules d&apos;occasion.</strong> Dépôt-vente et achats,
+            livre de police, annonces, avec un site vitrine relié au stock.
+          </p>
+          <p>
+            <strong>Voix et IA.</strong> Chaque action se commande à la voix
+            comme à la main (« nouveau devis pour cette plaque »), avec un
+            connecteur pour qu&apos;un assistant IA interroge le logiciel.
+          </p>
+          <p>
+            Construit sur ERPNext v16 et ERPNext France, par lots avec la
+            méthode spec-kit (spécification, plan, tâches, tests), sans jamais
+            modifier le code d&apos;ERPNext. Conçu et piloté par moi, réalisé
+            avec Claude Code. Projet en cours.
+          </p>
+        </Body>
+      ),
+    },
+    en: {
+      category: "Business software · in development",
+      title: "Management software for car garages",
+      summary: "Workshop, quotes, repair orders, stock, scheduling and accounting for small garages, with voice control.",
+      content: (
+        <Body>
+          <p>
+            All-in-one software for small independent garages, born from my
+            years as a garage apprentice: I saw tools that were heavy,
+            fragmented or ill-suited. The goal is to cover a full workshop day
+            end to end, tested on a real garage.
+          </p>
+          <p>
+            <strong>Workshop.</strong> Customer and vehicle records (plate or
+            VIN, history), vehicle check-in, quotes, signed repair orders,
+            per-mechanic schedule, parts orders, stock and invoicing.
+          </p>
+          <p>
+            <strong>Accounting.</strong> Journal entries, FEC export, bank
+            reconciliation, VAT, 30/60/90-day cash forecast, e-invoicing. Tax
+            rules still need validating with an accountant.
+          </p>
+          <p>
+            <strong>Used vehicles.</strong> Consignment and purchases, police
+            register, listings, with a showcase website linked to the stock.
+          </p>
+          <p>
+            <strong>Voice and AI.</strong> Every action can be done by voice
+            as well as by hand (&quot;new quote for this plate&quot;), with a
+            connector so an AI assistant can query the software.
+          </p>
+          <p>
+            Built on ERPNext v16 and ERPNext France, in work packages using the
+            spec-kit method (spec, plan, tasks, tests), without ever modifying
+            ERPNext itself. Designed and directed by me, built with Claude
+            Code. Ongoing project.
+          </p>
+        </Body>
+      ),
+    },
+  },
+  {
     id: "pantilt-face-tracker",
     src: `${BASE_PATH}/pantilt-face-tracker/1.png`,
     screenshots: ["1.png"],
@@ -312,6 +498,7 @@ const projects: Project[] = [
     fr: {
       category: "Robotique embarquée",
       title: "Caméra suiveuse de visage (Pan/Tilt)",
+      summary: "Une caméra sur Raspberry Pi Zero 2W qui repère un visage et pilote deux moteurs pour le garder au centre, avec 512 Mo de RAM seulement.",
       content: (
         <Body>
           <p>
@@ -342,6 +529,7 @@ const projects: Project[] = [
     en: {
       category: "Embedded robotics",
       title: "Face-tracking camera (Pan/Tilt)",
+      summary: "A Raspberry Pi Zero 2W camera that detects a face and drives two motors to keep it centred, with only 512 MB of RAM.",
       content: (
         <Body>
           <p>
@@ -380,6 +568,7 @@ const projects: Project[] = [
     fr: {
       category: "Base de données",
       title: "Gestionnaire de tournois Reach",
+      summary: "Base de données Access en binôme : modèle entité-relation, interface de gestion des joueurs, saisons, tournois et classements.",
       content: (
         <Body>
           <p>
@@ -411,6 +600,7 @@ const projects: Project[] = [
     en: {
       category: "Database",
       title: "Reach tournament manager",
+      summary: "A team-built Access database: entity-relationship model and a management interface for players, seasons, tournaments and rankings.",
       content: (
         <Body>
           <p>
@@ -447,6 +637,7 @@ const projects: Project[] = [
     fr: {
       category: "Développement web",
       title: "Portfolio personnel (ce site)",
+      summary: "Next.js, Tailwind et une scène 3D Spline : un site pensé autour d'un clavier de compétences interactif.",
       content: (
         <Body>
           <p>
@@ -454,6 +645,11 @@ const projects: Project[] = [
             (App Router) et TypeScript, mis en forme avec Tailwind CSS et
             shadcn/ui, animé avec Framer Motion, et intégrant une scène 3D
             interactive (le clavier de compétences) réalisée sous Spline.
+          </p>
+          <p>
+            Direction visuelle « atelier » : palette graphite et orange tirée
+            des touches du clavier, typographie sobre, sections lisibles et
+            clavier 3D en ouverture et en conclusion.
           </p>
           <p>
             Construit par itérations successives (structure des sections,
@@ -470,6 +666,7 @@ const projects: Project[] = [
     en: {
       category: "Web development",
       title: "Personal portfolio (this site)",
+      summary: "Next.js, Tailwind and a Spline 3D scene: a site built around an interactive skills keyboard.",
       content: (
         <Body>
           <p>
@@ -477,6 +674,11 @@ const projects: Project[] = [
             TypeScript, styled with Tailwind CSS and shadcn/ui, animated with
             Framer Motion, and featuring an interactive 3D scene (the skills
             keyboard) made in Spline.
+          </p>
+          <p>
+            &quot;Workshop&quot; visual direction: a graphite and orange palette
+            drawn from the keycaps, restrained typography, readable sections,
+            and the 3D keyboard as opening and closing scene.
           </p>
           <p>
             Built through successive iterations (section structure, content,

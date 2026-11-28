@@ -17,7 +17,7 @@ const personJsonLd = {
   name: config.author,
   url: config.site,
   email: `mailto:${config.email}`,
-  jobTitle: "Élève-ingénieur en Génie Industriel & Matériaux",
+  jobTitle: "Étudiant ingénieur en Génie Industriel & Matériaux",
   description: config.description.short,
   alumniOf: [
     { "@type": "CollegeOrUniversity", name: "Mines Nancy" },

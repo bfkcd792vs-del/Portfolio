@@ -1,9 +1,9 @@
 const config = {
-  title: "Victor Feneis | Élève-ingénieur Mines Nancy : transformation industrielle & IA",
+  title: "Victor Feneis | Étudiant ingénieur Mines Nancy : transformation industrielle & IA",
   description: {
-    long: "Élève-ingénieur à Mines Nancy (Génie Industriel & Matériaux) et en double diplôme management à l'IAE Nancy. À la recherche d'un stage de fin d'études ou d'un VIE à partir du 22 mars 2027, Suisse romande en priorité. Transformation industrielle, performance opérationnelle, supply chain et IA appliquée à l'industrie.",
+    long: "Étudiant ingénieur en Génie Industriel & Matériaux à Mines Nancy, en double diplôme Master Management et Administration des Entreprises à l'IAE Nancy. Transformation industrielle, performance opérationnelle, supply chain et IA appliquée à l'industrie.",
     short:
-      "Victor Feneis, élève-ingénieur Mines Nancy : transformation industrielle, performance opérationnelle et IA. Stage de fin d'études / VIE dès le 22 mars 2027.",
+      "Victor Feneis, étudiant ingénieur à Mines Nancy : transformation industrielle, performance opérationnelle et IA.",
   },
   keywords: [
     "Victor Feneis",
@@ -21,11 +21,8 @@ const config = {
     "sql",
     "excel",
     "automatisation",
-    "stage fin d'études 2027",
-    "VIE",
     "transformation industrielle",
     "amélioration continue",
-    "suisse romande",
     "lean yellow belt",
     "arena simulation",
     "visual promethee",
