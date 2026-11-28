@@ -21,21 +21,14 @@ import SectionWrapper from "../ui/section-wrapper";
 
 const ProjectsSection = () => {
   const { t } = useLanguage();
-  const featured = projects.filter((p) => p.featured);
-  const others = projects.filter((p) => !p.featured);
   return (
     <SectionWrapper id="projects" className="py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <SectionHeader id="projects" index="02" title={t.projects.title} desc={t.projects.desc} />
-        <div className="flex flex-col gap-6">
-          {featured.map((project) => (
-            <Modall key={project.id} project={project} featured />
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project) => (
+            <Modall key={project.id} project={project} />
           ))}
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {others.map((project) => (
-              <Modall key={project.id} project={project} />
-            ))}
-          </div>
         </div>
       </div>
     </SectionWrapper>
@@ -53,33 +46,24 @@ const CloseButton = () => {
     </button>
   );
 };
-const ProjectCard = ({ project, featured }: { project: Project; featured?: boolean }) => {
+const ProjectCard = ({ project }: { project: Project }) => {
   const { lang, t } = useLanguage();
   const text = project[lang];
   return (
-    <article
-      className={cn(
-        "keycap group h-full overflow-hidden rounded-xl bg-card text-left",
-        featured && "md:grid md:grid-cols-[1.2fr_1fr]"
-      )}
-    >
-      <div className={cn("relative overflow-hidden border-b border-border bg-muted", featured ? "aspect-[16/10] md:aspect-auto md:min-h-[340px] md:border-b-0 md:border-r" : "aspect-[16/10]")}>
+    <article className="keycap group flex h-full flex-col overflow-hidden rounded-xl bg-card text-left">
+      <div className="relative aspect-[16/10] overflow-hidden border-b border-border bg-muted">
         <Image
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
           src={project.src}
           alt={text.title}
           fill
-          sizes={featured ? "(max-width: 768px) 100vw, 700px" : "(max-width: 640px) 100vw, 400px"}
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
         />
       </div>
-      <div className={cn("flex flex-col gap-3", featured ? "p-6 md:p-10 justify-center" : "p-5")}>
+      <div className="flex flex-1 flex-col gap-3 p-5">
         <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">{text.category}</span>
-        <h3 className={cn("font-semibold leading-snug text-card-foreground", featured ? "text-2xl md:text-3xl" : "text-lg")}>
-          {text.title}
-        </h3>
-        {text.summary && (
-          <p className={cn("text-muted-foreground leading-relaxed", featured ? "text-base" : "text-sm")}>{text.summary}</p>
-        )}
+        <h3 className="text-lg font-semibold leading-snug text-card-foreground">{text.title}</h3>
+        {text.summary && <p className="text-sm leading-relaxed text-muted-foreground">{text.summary}</p>}
         <span className="mt-auto pt-2 inline-flex items-center gap-1 text-sm font-medium text-foreground">
           {t.projects.open}
           <span className="transition-transform group-hover:translate-x-1" aria-hidden>→</span>
@@ -89,11 +73,11 @@ const ProjectCard = ({ project, featured }: { project: Project; featured?: boole
   );
 };
 
-const Modall = ({ project, featured }: { project: Project; featured?: boolean }) => {
+const Modall = ({ project }: { project: Project }) => {
   return (
     <Modal>
       <ModalTrigger className="block w-full h-full p-0 rounded-xl overflow-visible">
-        <ProjectCard project={project} featured={featured} />
+        <ProjectCard project={project} />
       </ModalTrigger>
       <ModalBody className="md:max-w-4xl md:max-h-[80%] overflow-auto">
         <SmoothScroll isInsideModal={true}>

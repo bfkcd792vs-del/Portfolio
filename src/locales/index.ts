@@ -18,7 +18,6 @@ export const translations = {
       facts: [
         { value: "3 outils", label: "reliés pour une PME : devis, temps réels, plan de charge" },
         { value: "2 logiciels", label: "métier développés : un ERP pour PME et un logiciel de garage" },
-        { value: "~200", label: "fournisseurs classés et analysés lors du stage Chanel" },
       ],
       paragraphs: [
         "Étudiant ingénieur en Génie Industriel & Matériaux à Mines Nancy, en double diplôme Master Management et Administration des Entreprises à l'IAE Nancy.",
@@ -167,7 +166,6 @@ export const translations = {
       facts: [
         { value: "3 tools", label: "linked together for an SME: quoting, actual hours, capacity plan" },
         { value: "2 business apps", label: "built: an ERP for SMEs and a garage management app" },
-        { value: "~200", label: "suppliers classified and analysed during the Chanel internship" },
       ],
       paragraphs: [
         "Engineering student in Industrial Engineering & Materials at Mines Nancy, with a dual degree: Master in Management and Business Administration at IAE Nancy.",

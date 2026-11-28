@@ -217,8 +217,6 @@ export type ProjectText = {
 
 export type Project = {
   id: string;
-  /** Projet mis en avant : carte pleine largeur en tête de section */
-  featured?: boolean;
   src: string;
   screenshots: string[];
   github?: string;
@@ -239,7 +237,6 @@ const Body = ({ children }: { children: ReactNode }) => (
 const projects: Project[] = [
   {
     id: "henryot-planning",
-    featured: true,
     src: `${BASE_PATH}/henryot-planning/1.png`,
     screenshots: ["1.png"],
     skills: {
@@ -347,8 +344,7 @@ const projects: Project[] = [
           </p>
           <p>
             Déploiement par Docker avec sauvegardes et HTTPS, démonstration sur
-            un atelier fictif, revue de sécurité et tests automatiques. Conçu et
-            piloté par moi, réalisé avec Claude Code par étapes.
+            un atelier fictif, revue de sécurité et tests automatiques.
           </p>
         </Body>
       ),
@@ -390,8 +386,7 @@ const projects: Project[] = [
           </p>
           <p>
             Docker deployment with backups and HTTPS, demo on a fictional
-            workshop, security review and automated tests. Designed and
-            directed by me, built with Claude Code step by step.
+            workshop, security review and automated tests.
           </p>
         </Body>
       ),
@@ -440,8 +435,7 @@ const projects: Project[] = [
           <p>
             Construit sur ERPNext v16 et ERPNext France, par lots avec la
             méthode spec-kit (spécification, plan, tâches, tests), sans jamais
-            modifier le code d&apos;ERPNext. Conçu et piloté par moi, réalisé
-            avec Claude Code. Projet en cours.
+            modifier le code d&apos;ERPNext. Projet en cours.
           </p>
         </Body>
       ),
@@ -480,8 +474,7 @@ const projects: Project[] = [
           <p>
             Built on ERPNext v16 and ERPNext France, in work packages using the
             spec-kit method (spec, plan, tasks, tests), without ever modifying
-            ERPNext itself. Designed and directed by me, built with Claude
-            Code. Ongoing project.
+            ERPNext itself. Ongoing project.
           </p>
         </Body>
       ),
