@@ -22,12 +22,14 @@ import SectionWrapper from "../ui/section-wrapper";
 const ProjectsSection = () => {
   const { t } = useLanguage();
   return (
-    <SectionWrapper id="projects" className="max-w-7xl mx-auto md:h-[130vh]">
-      <SectionHeader id='projects' title={t.projects.title} />
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-y-8">
-        {projects.map((project, index) => (
-          <Modall key={project.src} project={project} />
-        ))}
+    <SectionWrapper id="projects" className="py-24 md:py-32">
+      <div className="mx-auto max-w-7xl px-6 md:px-10">
+        <SectionHeader id="projects" index="02" title={t.projects.title} desc={t.projects.desc} />
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project) => (
+            <Modall key={project.id} project={project} />
+          ))}
+        </div>
       </div>
     </SectionWrapper>
   );
@@ -38,52 +40,56 @@ const CloseButton = () => {
   return (
     <button
       onClick={() => setOpen(false)}
-      className="px-2 py-1 bg-gray-200 text-black dark:bg-black dark:border-black dark:text-white border border-gray-300 rounded-md text-sm w-28"
+      className="keycap px-3 py-1.5 bg-card text-foreground rounded-md text-sm w-28"
     >
       {t.projects.close}
     </button>
   );
 };
-const Modall = ({ project }: { project: Project }) => {
-  const { lang } = useLanguage();
+const ProjectCard = ({ project }: { project: Project }) => {
+  const { lang, t } = useLanguage();
   const text = project[lang];
   return (
-    <div className="flex items-center justify-center">
-      <Modal>
-        <ModalTrigger className="bg-transparent flex justify-center group/modal-btn">
-          <div
-            className="relative w-[400px] h-auto rounded-lg overflow-hidden"
-            style={{ aspectRatio: "3/2" }}
-          >
-            <Image
-              className="absolute w-full h-full top-0 left-0 hover:scale-[1.05] transition-all"
-              src={project.src}
-              alt={text.title}
-              width={300}
-              height={300}
-            />
-            <div className="absolute w-full h-1/2 bottom-0 left-0 bg-gradient-to-t from-black via-black/85 to-transparent pointer-events-none">
-              <div className="flex flex-col h-full items-start justify-end p-6">
-                <div className="text-lg text-left">{text.title}</div>
-                <div className="text-xs bg-white text-black rounded-lg w-fit px-2">
-                  {text.category}
-                </div>
-              </div>
-            </div>
-          </div>
-        </ModalTrigger>
-        <ModalBody className="md:max-w-4xl md:max-h-[80%] overflow-auto">
-          <SmoothScroll isInsideModal={true}>
-            <ModalContent>
-              <ProjectContents project={project} />
-            </ModalContent>
-          </SmoothScroll>
-          <ModalFooter className="gap-4">
-            <CloseButton />
-          </ModalFooter>
-        </ModalBody>
-      </Modal>
-    </div>
+    <article className="keycap group flex h-full flex-col overflow-hidden rounded-xl bg-card text-left">
+      <div className="relative aspect-[16/10] overflow-hidden border-b border-border bg-muted">
+        <Image
+          className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+          src={project.src}
+          alt={text.title}
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+        />
+      </div>
+      <div className="flex flex-1 flex-col gap-3 p-5">
+        <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">{text.category}</span>
+        <h3 className="text-lg font-semibold leading-snug text-card-foreground">{text.title}</h3>
+        {text.summary && <p className="text-sm leading-relaxed text-muted-foreground">{text.summary}</p>}
+        <span className="mt-auto pt-2 inline-flex items-center gap-1 text-sm font-medium text-foreground">
+          {t.projects.open}
+          <span className="transition-transform group-hover:translate-x-1" aria-hidden>→</span>
+        </span>
+      </div>
+    </article>
+  );
+};
+
+const Modall = ({ project }: { project: Project }) => {
+  return (
+    <Modal>
+      <ModalTrigger className="block w-full h-full p-0 rounded-xl overflow-visible">
+        <ProjectCard project={project} />
+      </ModalTrigger>
+      <ModalBody className="md:max-w-4xl md:max-h-[80%] overflow-auto">
+        <SmoothScroll isInsideModal={true}>
+          <ModalContent>
+            <ProjectContents project={project} />
+          </ModalContent>
+        </SmoothScroll>
+        <ModalFooter className="gap-4">
+          <CloseButton />
+        </ModalFooter>
+      </ModalBody>
+    </Modal>
   );
 };
 export default ProjectsSection;
@@ -94,12 +100,12 @@ const ProjectContents = ({ project }: { project: Project }) => {
   const tools = [...project.skills.frontend, ...project.skills.backend];
   return (
     <>
-      <h4 className="text-lg md:text-2xl text-neutral-600 dark:text-neutral-100 font-bold text-center mb-8">
+      <h4 className="text-xl md:text-3xl text-foreground font-display text-center mb-8 text-balance">
         {text.title}
       </h4>
       {tools.length > 0 && (
         <div className="flex flex-row md:flex-col-reverse justify-center items-center gap-2 text-3xl mb-8">
-          <p className="text-sm mt-1 text-neutral-600 dark:text-neutral-500">
+          <p className="text-sm mt-1 text-muted-foreground font-mono uppercase tracking-widest text-xs">
             {t.projects.tools}
           </p>
           <FloatingDock items={tools} />

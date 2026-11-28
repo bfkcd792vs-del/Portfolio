@@ -1,16 +1,27 @@
 export const translations = {
   fr: {
+    nav: {
+      about: "Parcours",
+      projects: "Projets",
+      experience: "Expérience",
+      skills: "Outils",
+      contact: "Contact",
+    },
     hero: {
       greeting: "Bonjour, je suis",
-      subtitle: "Étudiant en Génie Industriel & Matériaux · Double diplôme en Management et Administration des Entreprises",
-      tagline: "Recherche de stage à partir du 22 mars 2027",
+      subtitle: "Étudiant ingénieur en Génie Industriel & Matériaux à Mines Nancy · Double diplôme Master Management et Administration des Entreprises à l'IAE Nancy",
       hireMe: "Me contacter",
       resume: "CV",
     },
     about: {
       title: "À propos",
+      facts: [
+        { value: "3 outils", label: "reliés pour une PME : devis, temps réels, plan de charge" },
+        { value: "2 logiciels", label: "métier développés : un ERP pour PME et un logiciel de garage" },
+      ],
       paragraphs: [
-        "Élève-ingénieur à Mines Nancy (Génie Industriel & Matériaux) et en double diplôme Management et Administration des Entreprises à l'IAE Nancy, je cherche un stage de fin d'études ou un VIE d'au moins 25 semaines à partir du 22 mars 2027, en Suisse romande en priorité. Ce qui m'attire : la transformation industrielle, la performance opérationnelle et l'IA appliquée à l'industrie.",
+        "Étudiant ingénieur en Génie Industriel & Matériaux à Mines Nancy, en double diplôme Master Management et Administration des Entreprises à l'IAE Nancy.",
+        "Ce qui m'attire : la transformation industrielle, la performance opérationnelle et l'IA appliquée à l'industrie.",
         "Tout a commencé dans le garage familial. Enfant, puis apprenti, j'ai grandi entre les capots ouverts et les diagnostics de pannes, dans un univers où chaque problème a une cause qu'il faut comprendre avant de la résoudre. C'est là, en réparant des voitures aux côtés de mon père, que j'ai pris goût au travail bien fait, mais surtout à autre chose : comprendre comment un garage tourne, comment on gère des stocks, des clients, des priorités. Le geste technique m'intéressait, mais c'est la mécanique invisible derrière, l'organisation, les flux, les systèmes, qui m'a vraiment happé.",
         "Cette intuition m'a poussé à changer de trajectoire. Après un BTS en apprentissage, j'ai choisi une prépa ATS pour pousser plus loin mes connaissances théoriques et me donner les moyens de viser plus haut, avant de rejoindre Mines Nancy en Génie Industriel & Matériaux. J'ai voulu comprendre les systèmes à toutes les échelles : celle d'une pièce mécanique, celle d'une chaîne d'approvisionnement, celle d'une entreprise entière. Un stage chez Stellantis sur le développement de nouveaux composants, puis chez G&F Châtelain (Chanel Horlogerie & Joaillerie) sur la transformation des achats, m'ont confirmé cette attirance pour les projets qui mêlent contact terrain et vision stratégique. Aujourd'hui, je complète ce parcours par un double diplôme en management à l'IAE Nancy, pour relier les décisions d'atelier à leurs conséquences financières et stratégiques.",
         "Ce parcours atypique, du garage à l'école d'ingénieurs, est sans doute ce qui me définit le mieux. J'aime comprendre les choses depuis le terrain avant de les repenser d'en haut.",
@@ -101,14 +112,12 @@ export const translations = {
         },
       ],
     },
-    availability: {
-      badge: "Disponible dès le 22 mars 2027",
-      subject: "Stage de fin d'études à partir du 22 mars 2027",
-    },
     projects: {
       title: "Projets",
       close: "Fermer",
       tools: "Outils",
+      desc: "Des problèmes concrets, du terrain à l'outil.",
+      open: "Voir le projet",
     },
     footer: {
       rights: "Tous droits réservés.",
@@ -139,17 +148,28 @@ export const translations = {
     },
   },
   en: {
+    nav: {
+      about: "About",
+      projects: "Projects",
+      experience: "Experience",
+      skills: "Tools",
+      contact: "Contact",
+    },
     hero: {
       greeting: "Hi, I am",
-      subtitle: "Industrial Engineering & Materials Student · Dual Degree in Management and Business Administration",
-      tagline: "Looking for an internship starting 22 March 2027",
+      subtitle: "Industrial Engineering & Materials student at Mines Nancy · Dual degree: Master in Management and Business Administration at IAE Nancy",
       hireMe: "Hire Me",
       resume: "Resume",
     },
     about: {
       title: "About",
+      facts: [
+        { value: "3 tools", label: "linked together for an SME: quoting, actual hours, capacity plan" },
+        { value: "2 business apps", label: "built: an ERP for SMEs and a garage management app" },
+      ],
       paragraphs: [
-        "Engineering student at Mines Nancy (Industrial Engineering & Materials) with a dual degree in Management and Business Administration at IAE Nancy, I am looking for an end-of-studies internship or a VIE of at least 25 weeks starting 22 March 2027, French-speaking Switzerland first. What draws me: industrial transformation, operational performance and AI applied to industry.",
+        "Engineering student in Industrial Engineering & Materials at Mines Nancy, with a dual degree: Master in Management and Business Administration at IAE Nancy.",
+        "What draws me: industrial transformation, operational performance and AI applied to industry.",
         "It all started in the family garage. As a child, then as an apprentice, I grew up between open hoods and fault diagnostics, in a world where every problem has a cause that must be understood before it can be solved. It was there, repairing cars alongside my father, that I developed a taste for work well done — but more than that, for something else: understanding how a garage really runs, how you manage inventory, customers, priorities. The technical gesture interested me, but it was the invisible mechanics behind it — the organization, the flows, the systems — that truly drew me in.",
         "This intuition pushed me to change direction. After a work-study BTS, I chose an ATS preparatory class to push my theoretical knowledge further and give myself the means to aim higher, before joining Mines Nancy in Industrial Engineering & Materials. I wanted to understand systems at every scale: that of a mechanical part, that of a supply chain, that of an entire company. An internship at Stellantis on new component development, then at G&F Châtelain (Chanel Watchmaking & Jewelry) on purchasing transformation, confirmed this pull toward projects that combine shopfloor exposure with strategic vision. Today I'm rounding out this path with a dual degree in management at IAE Nancy, to connect shopfloor decisions with their financial and strategic consequences.",
         "This unusual path, from the garage to engineering school, is probably what defines me best. I like to understand things from the ground up before rethinking them from above.",
@@ -240,14 +260,12 @@ export const translations = {
         },
       ],
     },
-    availability: {
-      badge: "Available from 22 March 2027",
-      subject: "Internship starting 22 March 2027",
-    },
     projects: {
       title: "Projects",
       close: "Close",
       tools: "Tools",
+      desc: "Real-world problems, from the shop floor to the tool.",
+      open: "View project",
     },
     footer: {
       rights: "All rights reserved.",

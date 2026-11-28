@@ -15,7 +15,8 @@ function MainPage() {
   return (
     <SmoothScroll>
       <AnimatedBackground />
-      <main className={cn("bg-slate-100 dark:bg-transparent canvas-overlay-mode")}>
+      <div className="fixed inset-0 -z-10 bg-blueprint [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_85%)]" aria-hidden />
+      <main className={cn("canvas-overlay-mode")}>
         <HeroSection />
         <AboutSection />
         <ProjectsSection />

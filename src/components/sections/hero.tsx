@@ -1,145 +1,101 @@
+"use client";
 import { cn } from "@/lib/utils";
-import Link from "next/link";
 import React from "react";
-import { Button } from "../ui/button";
-import { File } from "lucide-react";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { motion } from "framer-motion";
+import { ArrowDown, Download } from "lucide-react";
+import { SiLinkedin } from "react-icons/si";
+import { Mail } from "lucide-react";
 import { usePreloader } from "../preloader";
-import { BlurIn, BoxReveal } from "../reveal-animations";
-import ScrollDownIcon from "../scroll-down-icon";
-import { SiLinkedin, SiGmail } from "react-icons/si";
 import { config } from "@/data/config";
 import { useLanguage } from "@/contexts/language";
-
 import SectionWrapper from "../ui/section-wrapper";
+
+const fadeUp = (delay: number) => ({
+  initial: { opacity: 0, y: 16 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] },
+});
 
 const HeroSection = () => {
   const { isLoading } = usePreloader();
   const { t } = useLanguage();
+  const [first, ...rest] = config.author.split(" ");
 
   return (
-    <SectionWrapper id="hero" className={cn("relative w-full h-screen")}>
-      <div className="grid md:grid-cols-2">
-        <div
-          className={cn(
-            "h-[calc(100dvh-3rem)] md:h-[calc(100dvh-4rem)] z-[2]",
-            "col-span-1",
-            "flex flex-col justify-start md:justify-center items-center md:items-start",
-            "pt-16 sm:pb-8 md:p-10 lg:p-12 xl:p-14"
-          )}
-        >
+    <SectionWrapper id="hero" className="w-full min-h-[100svh]">
+      <div className="mx-auto grid max-w-7xl md:grid-cols-2 px-6 md:px-10 min-h-[100svh]">
+        <div className="flex flex-col justify-center pt-28 pb-16 md:py-0 z-[2]">
           {!isLoading && (
-            <div className="flex flex-col">
-              <div>
-                <BlurIn delay={0.7}>
-                  <p
-                    className={cn(
-                      "md:self-start mt-4 font-thin text-md text-slate-500 dark:text-zinc-400",
-                      "cursor-default font-display sm:text-xl md:text-xl whitespace-nowrap bg-clip-text "
-                    )}
-                  >
-                    {t.hero.greeting}
-                    <br className="md:hidden" />
-                  </p>
-                </BlurIn>
+            <>
+              <motion.h1
+                {...fadeUp(0.2)}
+                className="font-display text-6xl sm:text-7xl lg:text-8xl leading-[0.95] tracking-tight text-foreground"
+              >
+                {first}
+                <br />
+                {rest.join(" ")}
+                <span className="text-accent">.</span>
+              </motion.h1>
 
-                <BlurIn delay={1}>
-                  <Tooltip delayDuration={300}>
-                    <TooltipTrigger asChild>
-                      <h1
-                        className={cn(
-                          "-ml-[6px] leading-none font-thin text-transparent text-slate-800 text-left",
-                          "font-thin text-4xl md:text-5xl lg:text-6xl xl:text-7xl",
-                          "cursor-default text-edge-outline font-display "
-                        )}
-                      >
-                        {config.author.split(" ")[0]}
-                        <br className="md:block hiidden" />
-                        {config.author.split(" ")[1]}
-                      </h1>
-                    </TooltipTrigger>
-                    <TooltipContent
-                      side="top"
-                      className="dark:bg-white dark:text-black"
-                    >
-                      theres something waiting for you in devtools
-                    </TooltipContent>
-                  </Tooltip>
-                </BlurIn>
-                {/* <div className="md:block hidden bg-gradient-to-r from-zinc-300/0 via-zinc-300/50 to-zinc-300/0 w-screen h-px animate-fade-right animate-glow" /> */}
-                <BlurIn delay={1.2}>
-                  <p
-                    className={cn(
-                      "md:self-start md:mt-4 font-thin text-md text-slate-500 dark:text-zinc-400",
-                      "cursor-default font-display sm:text-xl md:text-xl max-w-2xl bg-clip-text "
-                    )}
-                  >
-                    {t.hero.subtitle}
-                  </p>
-                </BlurIn>
-                <BlurIn delay={1.4}>
-                  <p
-                    className={cn(
-                      "md:self-start mt-1 font-thin text-sm text-slate-400 dark:text-zinc-500",
-                      "cursor-default font-display sm:text-base md:text-base"
-                    )}
-                  >
-                    {t.hero.tagline}
-                  </p>
-                </BlurIn>
-              </div>
-              <div className="mt-8 flex flex-col gap-3 w-fit">
-               
-              <BoxReveal delay={2} width="100%">
-                  <div className="flex gap-3">
-                    <a href="/assets/CV_Victor_Feneis_FR.pdf" download="CV_Victor_Feneis_FR.pdf" className="flex-1">
-                      <Button className="flex items-center gap-2 w-full">
-                        <File size={18} />
-                        CV
-                      </Button>
-                    </a>
-                    <a href="/assets/CV_Victor_Feneis_EN.pdf" download="CV_Victor_Feneis_EN.pdf" className="flex-1">
-                      <Button variant={"outline"} className="flex items-center gap-2 w-full">
-                        <File size={18} />
-                        Resume
-                      </Button>
-                    </a>
-                  </div>
-                </BoxReveal>
-                <div className="md:self-start flex gap-3">
-                  <div className="flex items-center h-full gap-2">
-                    <Link
-                      href={config.social.linkedin}
-                      target="_blank"
-                      className="cursor-can-hover"
-                    >
-                      <Button variant={"outline"}>
-                        <SiLinkedin size={24} />
-                      </Button>
-                    </Link>
-                    <Link
-                      href={`mailto:${config.email}`}
-                      className="cursor-can-hover"
-                    >
-                      <Button variant={"outline"}>
-                        <SiGmail size={24} />
-                      </Button>
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
+              <motion.p
+                {...fadeUp(0.35)}
+                className="mt-6 max-w-xl text-lg md:text-xl leading-relaxed text-muted-foreground"
+              >
+                {t.hero.subtitle}
+              </motion.p>
+
+              <motion.div {...fadeUp(0.5)} className="mt-10 flex flex-wrap items-center gap-2 sm:gap-3">
+                <a
+                  href="/assets/CV_Victor_Feneis_FR.pdf"
+                  download="CV_Victor_Feneis_FR.pdf"
+                  className={cn(
+                    "inline-flex h-11 items-center gap-2 rounded-lg bg-accent px-4 sm:px-5 text-sm font-semibold text-accent-foreground",
+                    "shadow-[0_4px_0_0_hsl(22_100%_35%)] transition-transform hover:translate-y-[2px] hover:shadow-[0_2px_0_0_hsl(22_100%_35%)]"
+                  )}
+                >
+                  <Download size={16} />
+                  CV (FR)
+                </a>
+                <a
+                  href="/assets/CV_Victor_Feneis_EN.pdf"
+                  download="CV_Victor_Feneis_EN.pdf"
+                  className="keycap inline-flex h-11 items-center gap-2 rounded-lg bg-card px-4 sm:px-5 text-sm font-semibold text-foreground"
+                >
+                  <Download size={16} />
+                  Resume (EN)
+                </a>
+                <span className="mx-1 hidden h-6 w-px bg-border sm:block" aria-hidden />
+                <a
+                  href={config.social.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="keycap inline-flex h-11 w-11 items-center justify-center rounded-lg bg-card text-foreground"
+                >
+                  <SiLinkedin size={18} />
+                </a>
+                <a
+                  href={`mailto:${config.email}`}
+                  aria-label="Email"
+                  className="keycap inline-flex h-11 w-11 items-center justify-center rounded-lg bg-card text-foreground"
+                >
+                  <Mail size={18} />
+                </a>
+              </motion.div>
+            </>
           )}
         </div>
-        <div className="grid col-span-1"></div>
+        {/* Colonne droite laissée libre : le clavier 3D s'y pose (desktop) */}
+        <div className="hidden md:block" aria-hidden />
       </div>
-      <div className="absolute bottom-10 left-[50%] translate-x-[-50%]">
-        <ScrollDownIcon />
-      </div>
+      <a
+        href="#about"
+        aria-label="Scroll"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground"
+      >
+        <ArrowDown size={14} className="animate-bounce" />
+        scroll
+      </a>
     </SectionWrapper>
   );
 };

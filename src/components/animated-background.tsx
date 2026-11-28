@@ -15,6 +15,8 @@ import { useLanguage } from "@/contexts/language";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const KEYBOARD_SECTIONS: Section[] = ["hero", "skills"];
+
 const AnimatedBackground = () => {
   const { isLoading, bypassLoading } = usePreloader();
   const { theme } = useTheme();
@@ -206,12 +208,12 @@ const [activeSection, setActiveSection] = useState<Section>("hero");
     const kbd = splineApp.findObjectByName("keyboard");
     if (!kbd) return;
 
-    if (activeSection === "hero" || activeSection === "about") {
+    if (!KEYBOARD_SECTIONS.includes(activeSection)) {
       kbd.visible = false;
       return;
     }
 
-    kbd.visible = false;
+    kbd.visible = true;
     setKeyboardRevealed(true);
 
     const currentState = getKeyboardState({ section: activeSection, isMobile });
@@ -335,7 +337,9 @@ const [activeSection, setActiveSection] = useState<Section>("hero");
 
     const manageAnimations = async () => {
       // Show/hide keyboard based on section
-      if (kbd) kbd.visible = activeSection !== "hero" && activeSection !== "about";
+      // Le clavier n'apparaît qu'en ouverture (hero) et en final (outils) :
+      // il ne passe plus par-dessus les textes des autres sections.
+      if (kbd) kbd.visible = KEYBOARD_SECTIONS.includes(activeSection);
 
       // Reset text if not in skills
       if (activeSection !== "skills") {

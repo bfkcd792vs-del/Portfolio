@@ -1,59 +1,38 @@
 "use client";
 import { SectionHeader } from "./section-header";
-import { Badge } from "../ui/badge";
-import { cn } from "@/lib/utils";
 import SectionWrapper from "../ui/section-wrapper";
 import { motion } from "framer-motion";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLanguage } from "@/contexts/language";
 
 const EducationSection = () => {
   const { t } = useLanguage();
 
   return (
-    <SectionWrapper className="flex flex-col items-center justify-center py-20 z-10">
-      <div className="w-full max-w-4xl px-4 md:px-8 mx-auto">
-        <SectionHeader
-          id="education"
-          title={t.education.title}
-          desc={t.education.desc}
-          className="mb-12 md:mb-20 mt-0"
-        />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <SectionWrapper id="education" className="py-24 md:py-32">
+      <div className="mx-auto max-w-7xl px-6 md:px-10">
+        <SectionHeader id="education" index="04" title={t.education.title} desc={t.education.desc} />
+        <div className="grid gap-6 md:grid-cols-2">
           {t.education.entries.map((edu, index) => (
             <motion.div
               key={edu.id}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: index * 0.1, ease: "easeOut" }}
-              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.4, delay: index * 0.08, ease: "easeOut" }}
+              viewport={{ once: true, margin: "-60px" }}
+              className="keycap rounded-xl bg-card p-6"
             >
-              <Card className={cn(
-                "h-full bg-card text-card-foreground border-border",
-                "hover:border-primary/20 transition-colors duration-300",
-                "shadow-sm hover:shadow-md"
-              )}>
-                <CardHeader className="pb-3 space-y-2">
-                  <Badge variant="secondary" className="w-fit font-mono text-xs font-normal">
-                    {edu.period}
-                  </Badge>
-                  <CardTitle className="text-lg font-bold tracking-tight">
-                    {edu.title}
-                  </CardTitle>
-                  <div className="text-sm font-medium text-muted-foreground">
-                    {edu.school}
-                  </div>
-                </CardHeader>
-                {edu.description.length > 0 && (
-                  <CardContent>
-                    <ul className="list-disc list-outside ml-4 space-y-2 text-sm text-muted-foreground leading-relaxed">
-                      {edu.description.map((point, i) => (
-                        <li key={i}>{point}</li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                )}
-              </Card>
+              <div className="font-mono text-xs text-accent">{edu.period}</div>
+              <h3 className="mt-3 text-lg font-semibold leading-snug text-card-foreground">{edu.title}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{edu.school}</p>
+              {edu.description.length > 0 && (
+                <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted-foreground">
+                  {edu.description.map((point, i) => (
+                    <li key={i} className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2.5 before:bg-accent">
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </motion.div>
           ))}
         </div>
