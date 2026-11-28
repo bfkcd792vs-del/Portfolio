@@ -210,11 +210,15 @@ export const PROJECT_SKILLS: Record<string, Skill> = {
 export type ProjectText = {
   category: string;
   title: string;
+  /** Accroche d'une ou deux phrases affichée sur la carte */
+  summary?: string;
   content: ReactNode;
 };
 
 export type Project = {
   id: string;
+  /** Projet mis en avant : carte pleine largeur en tête de section */
+  featured?: boolean;
   src: string;
   screenshots: string[];
   github?: string;
@@ -227,7 +231,7 @@ export type Project = {
 };
 
 const Body = ({ children }: { children: ReactNode }) => (
-  <div className="text-sm md:text-base text-neutral-600 dark:text-neutral-300 max-w-3xl mx-auto space-y-4">
+  <div className="text-sm md:text-base text-muted-foreground leading-relaxed max-w-3xl mx-auto space-y-4">
     {children}
   </div>
 );
@@ -235,6 +239,7 @@ const Body = ({ children }: { children: ReactNode }) => (
 const projects: Project[] = [
   {
     id: "henryot-planning",
+    featured: true,
     src: `${BASE_PATH}/henryot-planning/1.png`,
     screenshots: ["1.png"],
     skills: {
@@ -244,6 +249,7 @@ const projects: Project[] = [
     fr: {
       category: "Projet industriel",
       title: "Devis, temps réels et plan de charge pour une PME de mobilier haut de gamme",
+      summary: "Trois outils en boucle (chiffrage, saisie des heures en atelier, ordonnancement à capacité finie) pour savoir ce que coûte vraiment une affaire et si l'on peut en accepter une nouvelle.",
       content: (
         <Body>
           <p>
@@ -270,6 +276,7 @@ const projects: Project[] = [
     en: {
       category: "Industrial project",
       title: "Quoting, actual hours and capacity planning for a high-end furniture SME",
+      summary: "Three tools in a loop (costing, shop-floor time tracking, finite-capacity scheduling) to know what a job really costs and whether a new one can be accepted.",
       content: (
         <Body>
           <p>

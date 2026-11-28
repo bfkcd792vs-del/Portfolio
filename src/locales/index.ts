@@ -1,5 +1,12 @@
 export const translations = {
   fr: {
+    nav: {
+      about: "Parcours",
+      projects: "Projets",
+      experience: "Expérience",
+      skills: "Outils",
+      contact: "Contact",
+    },
     hero: {
       greeting: "Bonjour, je suis",
       subtitle: "Étudiant en Génie Industriel & Matériaux · Double diplôme en Management et Administration des Entreprises",
@@ -9,6 +16,11 @@ export const translations = {
     },
     about: {
       title: "À propos",
+      facts: [
+        { value: "5 ans", label: "en atelier, en apprentissage" },
+        { value: "1er", label: "concours national apprentis BMW" },
+        { value: "2", label: "diplômes : Mines Nancy + IAE" },
+      ],
       paragraphs: [
         "Élève-ingénieur à Mines Nancy (Génie Industriel & Matériaux) et en double diplôme Management et Administration des Entreprises à l'IAE Nancy, je cherche un stage de fin d'études ou un VIE d'au moins 25 semaines à partir du 22 mars 2027, en Suisse romande en priorité. Ce qui m'attire : la transformation industrielle, la performance opérationnelle et l'IA appliquée à l'industrie.",
         "Tout a commencé dans le garage familial. Enfant, puis apprenti, j'ai grandi entre les capots ouverts et les diagnostics de pannes, dans un univers où chaque problème a une cause qu'il faut comprendre avant de la résoudre. C'est là, en réparant des voitures aux côtés de mon père, que j'ai pris goût au travail bien fait, mais surtout à autre chose : comprendre comment un garage tourne, comment on gère des stocks, des clients, des priorités. Le geste technique m'intéressait, mais c'est la mécanique invisible derrière, l'organisation, les flux, les systèmes, qui m'a vraiment happé.",
@@ -109,6 +121,8 @@ export const translations = {
       title: "Projets",
       close: "Fermer",
       tools: "Outils",
+      desc: "Des problèmes concrets, du terrain à l'outil.",
+      open: "Voir le projet",
     },
     footer: {
       rights: "Tous droits réservés.",
@@ -139,6 +153,13 @@ export const translations = {
     },
   },
   en: {
+    nav: {
+      about: "About",
+      projects: "Projects",
+      experience: "Experience",
+      skills: "Tools",
+      contact: "Contact",
+    },
     hero: {
       greeting: "Hi, I am",
       subtitle: "Industrial Engineering & Materials Student · Dual Degree in Management and Business Administration",
@@ -148,6 +169,11 @@ export const translations = {
     },
     about: {
       title: "About",
+      facts: [
+        { value: "5 yrs", label: "in the workshop, as an apprentice" },
+        { value: "1st", label: "BMW national apprentice contest" },
+        { value: "2", label: "degrees: Mines Nancy + IAE" },
+      ],
       paragraphs: [
         "Engineering student at Mines Nancy (Industrial Engineering & Materials) with a dual degree in Management and Business Administration at IAE Nancy, I am looking for an end-of-studies internship or a VIE of at least 25 weeks starting 22 March 2027, French-speaking Switzerland first. What draws me: industrial transformation, operational performance and AI applied to industry.",
         "It all started in the family garage. As a child, then as an apprentice, I grew up between open hoods and fault diagnostics, in a world where every problem has a cause that must be understood before it can be solved. It was there, repairing cars alongside my father, that I developed a taste for work well done — but more than that, for something else: understanding how a garage really runs, how you manage inventory, customers, priorities. The technical gesture interested me, but it was the invisible mechanics behind it — the organization, the flows, the systems — that truly drew me in.",
@@ -248,6 +274,8 @@ export const translations = {
       title: "Projects",
       close: "Close",
       tools: "Tools",
+      desc: "Real-world problems, from the shop floor to the tool.",
+      open: "View project",
     },
     footer: {
       rights: "All rights reserved.",

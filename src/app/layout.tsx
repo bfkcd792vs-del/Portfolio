@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Archivo_Black } from "next/font/google";
+import { Inter, Archivo_Black, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { config } from "@/data/config";
 
@@ -80,13 +80,18 @@ const archivoBlack = Archivo_Black({
   variable: "--font-display",
 });
 
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+});
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="fr" className={[inter.variable, archivoBlack.variable, "font-display"].join(" ")} suppressHydrationWarning>
+    <html lang="fr" className={[inter.variable, archivoBlack.variable, jetbrainsMono.variable].join(" ")} suppressHydrationWarning>
       <head>
         <Script
           defer

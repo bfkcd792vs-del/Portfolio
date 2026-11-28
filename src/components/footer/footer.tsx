@@ -11,8 +11,8 @@ function Footer() {
   const { t } = useLanguage();
   const year = new Date().getFullYear();
   return (
-    <footer className="flex w-full shrink-0 flex-col items-center gap-2 border-t border-border px-4 py-6 sm:flex-row md:px-6 sm:justify-between">
-      <p className="text-xs text-gray-500 dark:text-gray-400">
+    <footer className="mx-auto flex w-full max-w-7xl shrink-0 flex-col items-center gap-2 border-t border-border px-6 py-8 sm:flex-row md:px-10 sm:justify-between">
+      <p className="font-mono text-xs text-muted-foreground">
         © {year} {config.author}. {t.footer.rights}
       </p>
       <SocialMediaButtons />
