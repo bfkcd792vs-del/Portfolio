@@ -17,6 +17,7 @@
 - `src/contexts/language.tsx` — contexte de langue (défaut : FR)
 - `src/components/site/` — la page : `site.tsx` (montre, défilement, retournement), en-tête, sections, curseur
 - `src/lib/watch/create-watch.js` — montre squelette 3D (three.js)
+- `src/lib/scroll.ts` — défilement amorti (Lenis), à utiliser pour aller à une section
 - `src/lib/keyboard.ts` — clavier 3D (Spline)
 - `src/app/site.css` — styles du site
 - `public/assets/photos/` — photos des passions, `gravure.jpg` = photo gravée au dos de la montre
@@ -24,7 +25,8 @@
 - `public/assets/CV_Victor_Feneis_EN.pdf` — CV anglais
 
 ## Design
-- Blanc, noir, acier. Titres Marcellus, texte Hanken Grotesk. Très épuré, peu de texte.
+- Référence : une maison comme Cartier, jamais brut. Nacre, encre brune, bordeaux, filets or pâle (variables dans `site.css`) ; pas de blanc ni de noir purs. Titres Marcellus, texte Hanken Grotesk léger. Très épuré, peu de texte.
+- Mouvements lents et amortis, liés au défilement ou au geste.
 - Deux faces : Métier (recto) et Passions (verso, `#passions`), la montre se retourne entre les deux.
 - Ne rien écrire sur la disponibilité ou le freelance. Rien de trop personnel.
 

@@ -20,9 +20,9 @@ const fr = {
   experience: {
     title: "Expérience",
     entries: [
-      { period: "2026", title: "Transformation des achats", place: "Chanel Horlogerie & Joaillerie, G&F Châtelain" },
-      { period: "2025", title: "Assistant ingénieur R&D", place: "Stellantis, Belchamp" },
-      { period: "2018–2023", title: "Apprenti mécanicien", place: "Garage Feneis, Garage André" },
+      { period: "2026", title: "Transformation des achats", place: "Chanel", detail: "Horlogerie & Joaillerie, G&F Châtelain" },
+      { period: "2025", title: "Assistant ingénieur R&D", place: "Stellantis", detail: "Belchamp" },
+      { period: "2018–2023", title: "Apprenti mécanicien", place: "Garage Feneis", detail: "aussi au Garage André" },
     ],
   },
   education: {
@@ -78,9 +78,9 @@ const en: Translations = {
   experience: {
     title: "Experience",
     entries: [
-      { period: "2026", title: "Purchasing transformation", place: "Chanel Watchmaking & Jewelry, G&F Châtelain" },
-      { period: "2025", title: "R&D engineering intern", place: "Stellantis, Belchamp" },
-      { period: "2018–2023", title: "Apprentice mechanic", place: "Garage Feneis, Garage André" },
+      { period: "2026", title: "Purchasing transformation", place: "Chanel", detail: "Watchmaking & Jewelry, G&F Châtelain" },
+      { period: "2025", title: "R&D engineering intern", place: "Stellantis", detail: "Belchamp" },
+      { period: "2018–2023", title: "Apprentice mechanic", place: "Garage Feneis", detail: "also at Garage André" },
     ],
   },
   education: {

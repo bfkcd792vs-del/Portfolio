@@ -26,7 +26,7 @@ const Contact = ({ email }: { email: string }) => {
           {t.contact[state]}
         </button>
       </QuickLinks>
-      <small>Victor Feneis, {new Date().getFullYear()}</small>
+      <small>Victor Feneis</small>
     </footer>
   );
 };

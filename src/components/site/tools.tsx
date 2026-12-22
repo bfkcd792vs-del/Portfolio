@@ -60,7 +60,7 @@ const Tools = () => {
   return (
     <section id="outils" className="tools" aria-label={t.nav.tools}>
       {/* Spline règle la taille du canvas sur celle de son parent */}
-      <div className="kbd" hidden={failed} style={{ opacity: ready ? 1 : 0 }}>
+      <div className={`kbd${picked ? " lit" : ""}`} hidden={failed} style={{ opacity: ready ? 1 : 0 }}>
         <canvas ref={canvas} role="img" aria-label={`${t.tools.label} : ${all.map(label).join(", ")}`} />
       </div>
       <div className="say" aria-live="polite">

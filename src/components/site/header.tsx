@@ -1,13 +1,18 @@
 import { config } from "@/data/config";
 import { useLanguage } from "@/contexts/language";
+import { scrollTo } from "@/lib/scroll";
 import type { Face } from "./site";
 
-type Props = { selected: Face; face: Face; onTurn: (to: Face) => void };
+type Props = { away: boolean; dark: boolean; selected: Face; face: Face; onTurn: (to: Face) => void };
 
-const Header = ({ selected, face, onTurn }: Props) => {
+const Header = ({ away, dark, selected, face, onTurn }: Props) => {
   const { t, lang, setLang } = useLanguage();
+  const go = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    scrollTo(e.currentTarget.hash);
+  };
   return (
-    <header>
+    <header className={`${away ? "away" : ""}${dark ? " dark" : ""}`}>
       <div className="faces" role="group" aria-label={t.faces.label}>
         <button aria-pressed={selected === 0} onClick={() => onTurn(0)}>
           {t.faces.work}
@@ -17,18 +22,18 @@ const Header = ({ selected, face, onTurn }: Props) => {
         </button>
       </div>
       <h1>
-        <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>{config.author}</button>
+        <button onClick={() => scrollTo(0)}>{config.author}</button>
       </h1>
       <div className="right">
         <nav aria-label={t.nav.label}>
           {!face && (
             <>
-              <a href="#projets">{t.nav.projects}</a>
-              <a href="#parcours">{t.nav.path}</a>
-              <a href="#outils">{t.nav.tools}</a>
+              <a href="#projets" onClick={go}>{t.nav.projects}</a>
+              <a href="#parcours" onClick={go}>{t.nav.path}</a>
+              <a href="#outils" onClick={go}>{t.nav.tools}</a>
             </>
           )}
-          <a href="#contact">{t.nav.contact}</a>
+          <a href="#contact" onClick={go}>{t.nav.contact}</a>
         </nav>
         <button className="lang" aria-label={t.language.label} onClick={() => setLang(lang === "fr" ? "en" : "fr")}>
           {t.language.short}

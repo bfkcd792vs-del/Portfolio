@@ -4,7 +4,7 @@ import * as T from "three";
 export function createWatch(canvas, { photo, still = false }) {
   const R = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
   R.toneMapping = T.ACESFilmicToneMapping;
-  R.toneMappingExposure = 1.12;
+  R.toneMappingExposure = 1.08;
   R.shadowMap.enabled = true;
   R.shadowMap.type = T.PCFSoftShadowMap;
   const scene = new T.Scene();
@@ -16,31 +16,40 @@ export function createWatch(canvas, { photo, still = false }) {
     const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c, c, c), side: T.DoubleSide }));
     m.position.set(x, y, z); m.lookAt(0, 0, 0); studio.add(m);
   };
-  studio.background = new T.Color(0.42, 0.44, 0.47);
+  studio.background = new T.Color(0.31, 0.31, 0.315);
   panel(9, 5, 0, 9, 3, 4.2); panel(3, 10, -9, 1, 4, 3.4); panel(2.4, 9, 9, 2, 2, 2.6);
   panel(1.1, 9, -2.2, 0, 10, 2.6); panel(0.5, 9, -6.4, 0, 8, 5); panel(1.3, 9, -5, 0, 9, 0.03); panel(1.6, 9, 4.6, 0, 9, 0.04); panel(8, 2, 0, -7, 5, 0.1); panel(3, 3, 1, 3, 11, 1.7);
   const pm = new T.PMREMGenerator(R);
   scene.environment = pm.fromScene(studio, 0.04).texture;
 
-  const key = new T.DirectionalLight(0xffffff, 1.9);
+  const key = new T.DirectionalLight(0xfff1e6, 1.7);
   key.position.set(-2.5, 4, 6); key.castShadow = true;
   key.shadow.mapSize.set(1536, 1536); key.shadow.radius = 4; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.012;
   Object.assign(key.shadow.camera, { left: -3.4, right: 3.4, top: 3.6, bottom: -3.6, near: 1, far: 14 });
   scene.add(key);
 
   const metal = (color, roughness, o = {}) => new T.MeshPhysicalMaterial({ color, roughness, metalness: 1, ...o });
-  const steel = metal(0xe6e7e9, 0.12), brushed = metal(0xcfd1d4, 0.34), bridgeM = metal(0xe2e3e5, 0.2);
-  const gold = metal(0xcdb183, 0.24), rose = metal(0xd2d3d6, 0.22), blued = metal(0x10235e, 0.2), handM = metal(0x0d1c4d, 0.16), mark = new T.MeshStandardMaterial({ color: 0x15171c, roughness: 0.5 });
+  const steel = metal(0xf4f0ec, 0.1), brushed = metal(0xcfd1d4, 0.34), bridgeM = metal(0xe2e3e5, 0.2);
+  const gold = metal(0xd09a6e, 0.22), rose = metal(0xd2d3d6, 0.22), blued = metal(0x10235e, 0.2), handM = metal(0x0d1c4d, 0.16), mark = new T.MeshStandardMaterial({ color: 0x15171c, roughness: 0.5 });
   const ruby = new T.MeshPhysicalMaterial({ color: 0x9c0f31, roughness: 0.06, clearcoat: 1, emissive: 0x22000a });
   // platine perlée : petits cercles brossés qui se chevauchent
   const perl = document.createElement('canvas'); perl.width = 768; perl.height = 980;
-  { const c = perl.getContext('2d'); c.fillStyle = '#606267'; c.fillRect(0, 0, 768, 980);
+  { const c = perl.getContext('2d'); c.fillStyle = '#4d4746'; c.fillRect(0, 0, 768, 980);
     for (let y = 0; y < 27; y++) for (let x = 0; x < 21; x++) { const cx = x * 38 + (y & 1 ? 19 : 0), cy = y * 38, g = c.createConicGradient((x * 7 + y * 3) % 6, cx, cy);
-      ['#66686d', '#585a5f', '#6c6e73', '#5a5c61', '#66686d'].forEach((k, i) => g.addColorStop(i / 4, k)); c.fillStyle = g; c.beginPath(); c.arc(cx, cy, 25, 0, 7); c.fill(); c.strokeStyle = '#5e606518'; c.stroke(); } }
+      ['#544d4c', '#474140', '#5b5352', '#494342', '#544d4c'].forEach((k, i) => g.addColorStop(i / 4, k)); c.fillStyle = g; c.beginPath(); c.arc(cx, cy, 25, 0, 7); c.fill(); c.strokeStyle = '#4d474618'; c.stroke(); } }
   const perlT = new T.CanvasTexture(perl); perlT.colorSpace = T.SRGBColorSpace; perlT.anisotropy = 8;
   const plateM = metal(0x55585e, 0.42);
-  const leather = new T.MeshPhysicalMaterial({ color: 0x08090b, roughness: 0.58, envMapIntensity: 0.3 });
-  const thread = new T.MeshStandardMaterial({ color: 0x24262b, roughness: 0.9 });
+  // cuir bordeaux façon alligator : écailles bombées, larges au centre et fines sur les bords
+  const hide = document.createElement('canvas'); hide.width = 512; hide.height = 1600;
+  { const c = hide.getContext('2d'); c.fillStyle = '#6e6e6e'; c.fillRect(0, 0, 512, 1600);
+    const rnd = (n) => { const v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); };
+    const cols = [[4, 58], [66, 74], [144, 108], [256, 108], [368, 74], [446, 60]];
+    cols.forEach(([x, w], ci) => { const h = ci === 2 || ci === 3 ? 74 : ci === 1 || ci === 4 ? 50 : 34;
+      for (let y = -h * rnd(ci), k = 0; y < 1600; k++) { const hh = h * (0.86 + rnd(ci * 91 + k) * 0.3), g = c.createRadialGradient(x + w / 2, y + hh * 0.45, 2, x + w / 2, y + hh / 2, Math.max(w, hh) * 0.72);
+        g.addColorStop(0, '#f2f2f2'); g.addColorStop(0.7, '#cfcfcf'); g.addColorStop(1, '#9a9a9a'); c.fillStyle = g; c.beginPath(); c.roundRect(x - 1, y, w - 1, hh - 3, 15); c.fill(); y += hh; } }); }
+  const hideT = new T.CanvasTexture(hide); hideT.anisotropy = 8;
+  const leather = new T.MeshPhysicalMaterial({ color: 0x4b0f1b, roughness: 0.58, envMapIntensity: 0.32, bumpMap: hideT, bumpScale: 0.9, map: hideT, clearcoat: 0.1, clearcoatRoughness: 0.5 });
+  const thread = new T.MeshStandardMaterial({ color: 0x8a5a55, roughness: 0.9 });
 
   const add = (parent, geo, mat, x = 0, y = 0, z = 0) => {
     const m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m;
@@ -61,6 +70,15 @@ export function createWatch(canvas, { photo, still = false }) {
   const watch = new T.Group(), turn = new T.Group();
   scene.add(watch); watch.add(turn);
   const W = 2.7, H = 4.06, IW = 2.24, IH = 2.86;
+
+  // Ombre portée très douce sur le fond nacré
+  const veil = document.createElement('canvas'); veil.width = 512; veil.height = 1024;
+  { const c = veil.getContext('2d'); c.scale(2, 2); c.filter = 'blur(52px)'; c.fillStyle = '#3a1c1c'; c.fillRect(74, 84, 108, 344); c.fillRect(90, -40, 76, 600);
+    // grain léger, pour un dégradé sans paliers
+    const px = c.getImageData(0, 0, 512, 1024); for (let i = 3; i < px.data.length; i += 4) if (px.data[i]) px.data[i] += (Math.random() - 0.5) * 14; c.putImageData(px, 0, 0); }
+  const veilT = new T.CanvasTexture(veil);
+  const shade = new T.Mesh(new T.PlaneGeometry(6.4, 12.8), new T.MeshBasicMaterial({ map: veilT, transparent: true, opacity: 0.34, depthWrite: false, toneMapped: false }));
+  shade.position.set(0.55, -0.45, -2.4); scene.add(shade);
 
   // Berceau fixe, sous le boîtier
   add(watch, ext(rr(T.Shape, W - 0.1, H + 0.02, 0.14), 0.05), steel, 0, 0, -0.4);
@@ -203,7 +221,7 @@ export function createWatch(canvas, { photo, still = false }) {
       const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
       R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.setSize(w, h, false);
       cam.aspect = w / h; narrow = w / h < 0.95;
-      const fitH = narrow ? 5.5 : 5.7, fitW = 3.5, t = Math.tan(cam.fov * Math.PI / 360);
+      const fitH = narrow ? 6.1 : 5.9, fitW = 3.5, t = Math.tan(cam.fov * Math.PI / 360);
       dist = Math.max(fitH / 2 / t, fitW / 2 / t / cam.aspect); cam.updateProjectionMatrix(); api.dirty = true;
     },
     draw(now) {
@@ -220,7 +238,7 @@ export function createWatch(canvas, { photo, still = false }) {
       const e = moving || side ? sex * (1 - Math.max(side && !moving ? 1 : f, 0)) : sex;
       const it = still ? 1 : clamp((now - born) / 3400), q = 1 - Math.pow(1 - it, 4), macro = 1 - q;
       watch.rotation.set(-0.07 + sy * 0.1 + e * 0.17 - macro * 0.5, -0.2 + sx * 0.26 - e * 0.72 + macro * 0.55, macro * 0.25);
-      watch.position.set(e * 0.95, 0, 0); cam.position.set(-0.35 * macro, -0.7 * macro, dist * (1 + e * 0.3 - macro * 0.68));
+      watch.position.set(e * (narrow ? 0.8 : 0.95), 0, 0); shade.position.x = watch.position.x + 0.55 + e * 0.5; shade.material.opacity = 0.34 * q * (1 - e * 0.45); cam.position.set(-0.35 * macro, -0.7 * macro, dist * (1 + e * 0.3 - macro * 0.68));
       dial.position.z = e * 2.3; glass.visible = e < 0.02; hh.position.z = 0.165 + e * 2.75; mh.position.z = 0.195 + e * 2.95; cap.position.z = 0.19 + e * 3.1;
       for (const m of pieces) { const k = still ? 1 : 1 - Math.pow(1 - clamp((now - born) / 1000 / 1.5 - m.userData.d * 0.9), 4); m.position.z = m.userData.z + (1 - k) * 3.2 + e * (0.35 + m.userData.d * 1.55); m.visible = k > 0.001; }
       const beat = Math.floor(t * 6) / 6 + Math.min(1, (t * 6 % 1) * 5) / 6;
@@ -240,7 +258,7 @@ export function createWatch(canvas, { photo, still = false }) {
       return () => {
         cancelAnimationFrame(raf); seen.disconnect(); sized.disconnect();
         scene.traverse((o) => { o.geometry?.dispose(); if (o.material) o.material.dispose(); });
-        tex.dispose(); perlT.dispose(); pm.dispose(); R.dispose();
+        tex.dispose(); perlT.dispose(); hideT.dispose(); veilT.dispose(); pm.dispose(); R.dispose();
       };
     },
   };

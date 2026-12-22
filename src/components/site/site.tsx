@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { config } from "@/data/config";
 import { useLanguage } from "@/contexts/language";
+import { scrollTo, startSmoothScroll } from "@/lib/scroll";
 import type { Watch } from "@/lib/watch/create-watch";
 import Album from "./album";
 import Contact from "./contact";
@@ -30,6 +31,9 @@ const Site = () => {
   const [face, setFace] = useState<Face>(0); // contenu affiché, à mi-rotation
   const [turning, setTurning] = useState(false);
   const [introGone, setIntroGone] = useState(false);
+  const [away, setAway] = useState(false); // la page a quitté l'ouverture
+  const [dark, setDark] = useState(false); // l'en-tête passe sur le bordeaux du bas de page
+  const [ready, setReady] = useState(false);
   const [scalesOn, setScalesOn] = useState(false);
   const [watchFailed, setWatchFailed] = useState(false);
 
@@ -38,6 +42,13 @@ const Site = () => {
     const work = target.current === 0;
     setIntroGone(work && y > 0.1);
     setScalesOn(work && y > 0.24);
+    setAway(y > 0.1);
+    const contact = document.getElementById("contact");
+    if (contact) {
+      const top = contact.getBoundingClientRect().top / window.innerHeight;
+      setDark(top < 0.04);
+      contact.style.setProperty("--open", String(clamp((1 - top) / 0.75)));
+    }
     watch.current?.explode(work && !prefersStill() ? clamp((y - 0.04) / 0.5) : 0);
   }, []);
 
@@ -51,7 +62,7 @@ const Site = () => {
       setSelected(to);
       setTurning(true);
       await wait(window.scrollY > window.innerHeight * 0.5 ? 450 : 0);
-      window.scrollTo({ top: 0, behavior: "instant" });
+      scrollTo(0, true);
       watch.current?.explode(0);
       watch.current?.flip(to);
       await wait(900);
@@ -75,11 +86,15 @@ const Site = () => {
         w.resize();
         stop = w.run();
         watch.current = w;
+        setReady(true);
         if (target.current) w.flip(1);
       })
       .catch((error) => {
         console.warn("Montre 3D indisponible", error);
-        if (!cancelled) setWatchFailed(true);
+        if (!cancelled) {
+          setWatchFailed(true);
+          setReady(true);
+        }
       });
     return () => {
       cancelled = true;
@@ -87,6 +102,8 @@ const Site = () => {
       watch.current = null;
     };
   }, []);
+
+  useEffect(startSmoothScroll, []);
 
   useEffect(() => {
     const onMove = (e: PointerEvent) => {
@@ -107,11 +124,15 @@ const Site = () => {
   }, [turn]);
 
   return (
-    <div className={`site${face ? " verso" : ""}${turning ? " turning" : ""}`}>
-      <Header selected={selected} face={face} onTurn={turn} />
+    <div className={`site${face ? " verso" : ""}${turning ? " turning" : ""}${ready ? " ready" : ""}`}>
+      <Header away={away} dark={dark} selected={selected} face={face} onTurn={turn} />
       <main>
         <div className="stage">
           <div className="pin">
+            <p className={`name m${introGone ? " gone" : ""}`} aria-hidden>
+              <span><i>Victor</i></span>
+              <span><i>Feneis</i></span>
+            </p>
             {watchFailed ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img className="watch" src="/assets/photos/gravure.jpg" alt="" style={{ objectFit: "contain" }} />

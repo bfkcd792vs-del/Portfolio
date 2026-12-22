@@ -1,25 +1,34 @@
 import { useLanguage } from "@/contexts/language";
+import Reveal from "./reveal";
 
 const Path = () => {
   const { t } = useLanguage();
   return (
     <section id="parcours" className="path">
-      {[t.experience, t.education].map(({ title, entries }) => (
-        <div key={title}>
-          <h2>{title}</h2>
-          <ul>
-            {entries.map((entry) => (
-              <li key={entry.title}>
-                <span>{entry.period}</span>
-                <span>
-                  {entry.title}
-                  <small>{entry.place}</small>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+      <h2 className="sr-only">{t.experience.title}</h2>
+      <ul className="houses">
+        {t.experience.entries.map((entry) => (
+          <Reveal as="li" key={entry.title}>
+            <h3>{entry.place}</h3>
+            <p>
+              {entry.title}, {entry.detail}
+            </p>
+            <small>{entry.period}</small>
+          </Reveal>
+        ))}
+      </ul>
+      <Reveal className="schools">
+        <h2>{t.education.title}</h2>
+        <ul>
+          {t.education.entries.map((entry) => (
+            <li key={entry.title}>
+              <h3>{entry.title}</h3>
+              <p>{entry.place}</p>
+              <small>{entry.period}</small>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
     </section>
   );
 };

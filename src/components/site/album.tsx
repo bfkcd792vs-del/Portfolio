@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import Image, { StaticImageData } from "next/image";
 import { useLanguage } from "@/contexts/language";
+import Reveal from "./reveal";
 import engine from "../../../public/assets/photos/moteur.jpg";
 import under from "../../../public/assets/photos/dessous.jpg";
 import duo from "../../../public/assets/photos/duo.jpg";
@@ -40,15 +41,17 @@ const Album = () => {
   return (
     <section ref={album} className="album" aria-label={t.faces.life}>
       {pictures.map(([slot, src, { alt, title, note }]) => (
-        <figure key={slot} className={slot}>
-          <Image className="ph" src={src} alt={alt} sizes={slot === "g6" ? "100vw" : "(max-width: 820px) 100vw, 66vw"} />
+        <Reveal as="figure" key={slot} className={slot}>
+          <div className="mat">
+            <Image className="ph" src={src} alt={alt} sizes={slot === "g6" ? "100vw" : "(max-width: 820px) 100vw, 66vw"} />
+          </div>
           {title && (
             <figcaption>
               <span className="m">{title}</span>
               {note && <span className="soft">{note}</span>}
             </figcaption>
           )}
-        </figure>
+        </Reveal>
       ))}
     </section>
   );

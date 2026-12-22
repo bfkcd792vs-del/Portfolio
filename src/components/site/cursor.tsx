@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-/** Curseur élastique : l'anneau suit la souris, s'étire avec la vitesse et se remplit sur les liens. */
+/** Curseur élastique : l'anneau suit la souris, s'étire avec la vitesse et s'ouvre sur les liens. */
 const Cursor = () => {
   const ring = useRef<HTMLDivElement>(null);
   const dot = useRef<HTMLDivElement>(null);
@@ -22,6 +22,7 @@ const Cursor = () => {
         root.add("cur");
       }
       over = (e.target as Element).closest?.("a, button, summary, .watch") ?? null;
+      root.toggle("pale", !!(e.target as Element).closest?.("#contact, header.dark"));
       root.toggle("hot", !!over && !over.matches(".watch"));
     };
     const onLeave = () => root.remove("cur");
@@ -31,7 +32,7 @@ const Cursor = () => {
       px += vx;
       py += vy;
       const stretch = Math.min(Math.hypot(vx, vy) / 70, 0.42);
-      const target = over ? (over.matches(".watch") ? 1.7 : 1.25) : 1;
+      const target = over ? (over.matches(".watch") ? 2 : 1.6) : 1;
       scale += (target - scale) * 0.15;
       if (ring.current)
         ring.current.style.transform = `translate(${px}px, ${py}px) rotate(${Math.atan2(vy, vx)}rad) scale(${scale * (1 + stretch)}, ${scale * (1 - stretch)})`;
@@ -43,7 +44,7 @@ const Cursor = () => {
     document.documentElement.addEventListener("pointerleave", onLeave);
     return () => {
       cancelAnimationFrame(raf);
-      root.remove("cur", "hot");
+      root.remove("cur", "hot", "pale");
       window.removeEventListener("pointermove", onMove);
       document.documentElement.removeEventListener("pointerleave", onLeave);
     };

@@ -1,12 +1,13 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import projects from "@/data/projects";
 import { useLanguage } from "@/contexts/language";
+import Reveal from "./reveal";
 
 // Exemple fictif : début et durée de chaque affaire, en % de l'horizon
 const JOBS = ["A", "B", "C", "D"];
 const PLAN = [
-  [[0, 22], [23, 25], [48, 26], [76, 24]],
+  [[0, 22], [23, 25], [49, 26], [76, 24]],
   [[10, 18], [29, 20], [50, 22], [73, 21]],
   [[24, 21], [46, 19], [66, 14]],
 ];
@@ -33,74 +34,57 @@ const LoadPlan = () => {
 
 const Projects = () => {
   const { t, lang } = useLanguage();
-  const [open, setOpen] = useState<string | null>(null);
-  const [peek, setPeek] = useState<string | null>(null);
-  const peekBox = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLElement>(null);
 
-  // L'aperçu suit le pointeur avec un léger retard (souris seulement)
+  // Chaque écran arrive incliné et se redresse en approchant du centre
   useEffect(() => {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    let raf = 0, x = 0, y = 0, px = 0, py = 0, started = false;
-    const onMove = (e: PointerEvent) => {
-      x = e.clientX;
-      y = e.clientY;
-      if (!started) { px = x; py = y; started = true; }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const scenes = Array.from(list.current?.querySelectorAll<HTMLElement>(".scene") ?? []);
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      scenes.forEach((scene) => {
+        const { top, height } = scene.getBoundingClientRect();
+        const offset = (top + height / 2) / window.innerHeight - 0.5;
+        scene.style.setProperty("--off", String(Math.max(-1, Math.min(1, offset))));
+      });
     };
-    const hide = () => setPeek(null);
-    const loop = () => {
-      px += (x - px) * 0.1;
-      py += (y - py) * 0.1;
-      if (peekBox.current)
-        peekBox.current.style.transform = `translate(${Math.min(px + 44, window.innerWidth - 370)}px, ${py - 113}px)`;
-      raf = requestAnimationFrame(loop);
+    const ask = () => {
+      raf ||= requestAnimationFrame(update);
     };
-    raf = requestAnimationFrame(loop);
-    window.addEventListener("pointermove", onMove);
-    window.addEventListener("scroll", hide, { passive: true });
+    update();
+    window.addEventListener("scroll", ask, { passive: true });
+    window.addEventListener("resize", ask);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("scroll", hide);
+      window.removeEventListener("scroll", ask);
+      window.removeEventListener("resize", ask);
     };
   }, []);
 
   return (
-    <section id="projets" className="works" aria-label={t.nav.projects}>
+    <section ref={list} id="projets" className="works" aria-label={t.nav.projects}>
       {projects.map((project) => {
         const text = project[lang];
-        const isOpen = open === project.id;
         return (
-          <details key={project.id} open={isOpen}>
-            <summary
-              onClick={(e) => {
-                e.preventDefault();
-                setOpen(isOpen ? null : project.id);
-                setPeek(null);
-              }}
-              onPointerEnter={(e) => e.pointerType === "mouse" && !isOpen && setPeek(project.id)}
-              onPointerLeave={() => setPeek(null)}
-            >
-              <h3>{text.title}</h3>
-              <span className="soft">{text.status}</span>
-            </summary>
-            <div className="in">
-              {project.image ? (
-                <div className={project.screenshot ? "shot" : undefined}>
-                  <Image src={project.image} alt={text.alt} sizes="(max-width: 820px) 170vw, 66vw" />
-                </div>
-              ) : (
-                <LoadPlan />
-              )}
+          <article key={project.id} className={`work ${project.id}`}>
+            <Reveal className={`scene${project.image && !project.screenshot ? " photo" : ""}`}>
+              <div className="object">
+                {project.image ? (
+                  <Image src={project.image} alt={text.alt} sizes="(max-width: 820px) 100vw, 66vw" />
+                ) : (
+                  <LoadPlan />
+                )}
+              </div>
+            </Reveal>
+            <Reveal className="label">
+              <h2>{text.title}</h2>
               <p>{text.text}</p>
-            </div>
-          </details>
+              <small>{text.status}</small>
+            </Reveal>
+          </article>
         );
       })}
-      <div ref={peekBox} className={`peek${projects.some((p) => p.id === peek && p.image) ? " on" : ""}`} aria-hidden>
-        {projects.map(
-          (p) => p.image && <Image key={p.id} src={p.image} alt="" sizes="340px" style={{ opacity: p.id === peek ? 1 : 0 }} />
-        )}
-      </div>
     </section>
   );
 };

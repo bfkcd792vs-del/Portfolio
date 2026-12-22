@@ -3,15 +3,15 @@
 @tailwind utilities;
 
 @media (prefers-reduced-motion: no-preference) {
-  html {
+  html:not(.lenis) {
     scroll-behavior: smooth;
   }
 }
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 0%;
+    --background: 20 14% 95%;
+    --foreground: 351 24% 14%;
     --card: 0 0% 100%;
     --card-foreground: 0 0% 0%;
     --popover: 0 0% 100%;
@@ -22,13 +22,13 @@
     --secondary-foreground: 0 0% 0%;
     --muted: 240 4% 95%;
     --muted-foreground: 223 3% 41%;
-    --accent: 0 0% 0%;
+    --accent: 349 65% 17%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
     --border: 225 6% 87%;
     --input: 225 6% 87%;
-    --ring: 0 0% 0%;
+    --ring: 349 65% 17%;
     --radius: 0rem;
   }
 }
