@@ -34,14 +34,14 @@ const Site = () => {
   const [away, setAway] = useState(false); // la page a quitté l'ouverture
   const [dark, setDark] = useState(false); // l'en-tête passe sur le bordeaux du bas de page
   const [ready, setReady] = useState(false);
-  const [scalesOn, setScalesOn] = useState(false);
+  const [introOn, setIntroOn] = useState(false);
   const [watchFailed, setWatchFailed] = useState(false);
 
   const onScroll = useCallback(() => {
     const y = window.scrollY / window.innerHeight;
     const work = target.current === 0;
     setIntroGone(work && y > 0.1);
-    setScalesOn(work && y > 0.24);
+    setIntroOn(work && y > 0.24);
     setAway(y > 0.1);
     const contact = document.getElementById("contact");
     if (contact) {
@@ -150,14 +150,12 @@ const Site = () => {
               <QuickLinks className="quick" />
             </div>
             {!face && (
-              <ul className={`cap${scalesOn ? " on" : ""}`}>
-                {t.scales.map(({ title, text }) => (
-                  <li key={title}>
-                    <h2>{title}</h2>
-                    <p>{text}</p>
-                  </li>
+              <div className={`cap${introOn ? " on" : ""}`}>
+                <h2>{t.intro.title}</h2>
+                {t.intro.paragraphs.map((text) => (
+                  <p key={text}>{text}</p>
                 ))}
-              </ul>
+              </div>
             )}
           </div>
         </div>
@@ -166,8 +164,8 @@ const Site = () => {
             <Album />
           ) : (
             <>
-              <Projects />
               <Path />
+              <Projects />
               <Tools />
             </>
           )}

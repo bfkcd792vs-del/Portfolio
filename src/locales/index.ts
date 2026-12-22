@@ -1,6 +1,6 @@
 const fr = {
   faces: { label: "Face du site", work: "Métier", life: "Passions" },
-  nav: { label: "Sections", projects: "Projets", path: "Parcours", tools: "Outils", contact: "Contact" },
+  nav: { label: "Sections", path: "Expériences", education: "Formation", projects: "Projets", tools: "Outils", contact: "Contact" },
   language: { label: "Switch to English", short: "EN" },
   hero: {
     work: "Étudiant ingénieur à Mines Nancy",
@@ -8,31 +8,73 @@ const fr = {
     watch: "Montre squelette en trois dimensions. Un clic la retourne et change de face.",
   },
   links: { cvFr: "CV en français", cvEn: "Resume in English", linkedin: "LinkedIn", email: "E-mail" },
-  scales: [
-    { title: "La pièce", text: "Stellantis. Un disque de frein, un nouveau matériau, des essais." },
-    { title: "La chaîne", text: "Chanel Horlogerie & Joaillerie. Environ 200 fournisseurs et leurs risques." },
-    { title: "L'entreprise", text: "Mes projets. Du devis à l'atelier, des outils qui se parlent." },
-  ],
-  loadPlan: {
-    label: "Exemple : quatre affaires sur trois ateliers, la quatrième dépasse la capacité",
-    workshops: ["Menuiserie", "Finitions", "Tapisserie"],
+  intro: {
+    title: "Du garage familial à l'école d'ingénieurs",
+    paragraphs: [
+      "J'ai commencé comme apprenti mécanicien. Aujourd'hui, je termine mes études d'ingénieur à Mines Nancy, avec un diplôme de management en parallèle.",
+      "Ce que j'aime : comprendre comment une entreprise travaille, puis créer les outils qui lui simplifient la vie.",
+    ],
   },
   experience: {
-    title: "Expérience",
+    title: "Expériences",
     entries: [
-      { period: "2026", title: "Transformation des achats", place: "Chanel", detail: "Horlogerie & Joaillerie, G&F Châtelain" },
-      { period: "2025", title: "Assistant ingénieur R&D", place: "Stellantis", detail: "Belchamp" },
-      { period: "2018–2023", title: "Apprenti mécanicien", place: "Garage Feneis", detail: "aussi au Garage André" },
+      { place: "Jaeger-LeCoultre", role: "Stage en production", text: "", period: "À partir du 15 mars 2027, pendant 6 mois" },
+      {
+        place: "Chanel",
+        role: "Stage aux achats, Horlogerie & Joaillerie (G&F Châtelain)",
+        text: "J'ai créé un outil qui repère les fournisseurs à risque, parmi environ 200, et les tableaux de bord qui suivent les dépenses.",
+        period: "Avril à août 2026",
+      },
+      {
+        place: "Stellantis",
+        role: "Stage en recherche et développement, centre technique de Belchamp",
+        text: "J'ai préparé et analysé les essais d'un nouveau disque de frein.",
+        period: "Mars à août 2025",
+      },
+      {
+        place: "Garage Feneis",
+        role: "Apprenti mécanicien, au garage familial et au Garage André",
+        text: "Cinq ans à diagnostiquer et réparer des voitures, et un premier prix au concours national des apprentis BMW.",
+        period: "2018 à 2023",
+      },
     ],
   },
   education: {
     title: "Formation",
-    entries: [
-      { period: "2024–2027", title: "Diplôme d'ingénieur", place: "Mines Nancy, Génie Industriel & Matériaux" },
-      { period: "2026–2027", title: "Master Management et Administration des Entreprises", place: "IAE Nancy, double diplôme" },
-      { period: "2023–2024", title: "Classe préparatoire ATS", place: "Lycée Louis Armand, Mulhouse" },
-      { period: "2021–2023", title: "BTS Maintenance des véhicules", place: "Lycée Émile Mathis, Schiltigheim" },
+    main: [
+      {
+        school: "Mines Nancy",
+        degree: "Diplôme d'ingénieur",
+        text: "Génie industriel et matériaux : organiser une production, l'améliorer, choisir les bons procédés.",
+        period: "2024 à 2027",
+      },
+      {
+        school: "IAE Nancy",
+        degree: "Master Management et Administration des Entreprises",
+        text: "Double diplôme : finance, contrôle de gestion, stratégie et droit.",
+        period: "2026 à 2027",
+      },
     ],
+    before: [
+      { degree: "Classe préparatoire ATS", school: "Lycée Louis Armand, Mulhouse", period: "2023 à 2024" },
+      { degree: "BTS Maintenance des véhicules, en apprentissage", school: "Lycée Émile Mathis, Schiltigheim", period: "2021 à 2023" },
+    ],
+  },
+  projects: {
+    title: "Projets",
+    need: "Le besoin",
+    made: "Ce que je construis",
+    status: "Où ça en est",
+    loop: {
+      label: "Exemple fictif d'une commande suivie par les trois outils",
+      note: "Exemple fictif",
+      steps: [
+        { title: "Le devis", text: "Une bibliothèque sur mesure", value: "40 h", unit: "prévues" },
+        { title: "L'atelier", text: "Les heures notées sur tablette", value: "46 h", unit: "passées" },
+        { title: "Le planning", text: "Une nouvelle commande en mars ?", value: "Oui", unit: "il reste 60 h" },
+      ],
+    },
+    parts: { camera: "La caméra cherche un visage", motors: "Les moteurs la font tourner", computer: "Le mini-ordinateur décide" },
   },
   tools: {
     title: "Mes outils",
@@ -44,7 +86,7 @@ const fr = {
     engine: { alt: "Victor penché sur un moteur", title: "Le garage familial", note: "Cinq ans d'apprentissage" },
     under: { alt: "Victor sous une voiture levée" },
     duo: { alt: "Victor et son coéquipier devant la voiture du concours", title: "Premier prix, Challenge Écoles BMW", note: "À deux, avril 2023" },
-    prize: { alt: "Cadre du premier prix, catégorie BTS MV, moteur B48" },
+    prize: { alt: "Cadre du premier prix, catégorie BTS MV, moteur B48", title: "Le trophée BMW", note: "Premier prix, avril 2023" },
     football: { alt: "Victor frappe un ballon sous le maillot de Mines Nancy", title: "Le football", note: "Mines Nancy" },
     mountain: { alt: "Victor à ski face aux montagnes", title: "La montagne" },
     hiking: { alt: "Victor assis en randonnée", title: "La marche" },
@@ -58,7 +100,7 @@ export type Translations = typeof fr;
 
 const en: Translations = {
   faces: { label: "Side of the site", work: "Work", life: "Passions" },
-  nav: { label: "Sections", projects: "Projects", path: "Background", tools: "Tools", contact: "Contact" },
+  nav: { label: "Sections", path: "Experience", education: "Education", projects: "Projects", tools: "Tools", contact: "Contact" },
   language: { label: "Passer en français", short: "FR" },
   hero: {
     work: "Engineering student at Mines Nancy",
@@ -66,31 +108,73 @@ const en: Translations = {
     watch: "Three-dimensional skeleton watch. A click turns it over and switches sides.",
   },
   links: { cvFr: "CV en français", cvEn: "Resume in English", linkedin: "LinkedIn", email: "Email" },
-  scales: [
-    { title: "The part", text: "Stellantis. A brake disc, a new material, tests." },
-    { title: "The chain", text: "Chanel Watchmaking & Jewelry. About 200 suppliers and their risks." },
-    { title: "The company", text: "My projects. From quote to workshop, tools that talk to each other." },
-  ],
-  loadPlan: {
-    label: "Example: four jobs across three workshops, the fourth exceeds capacity",
-    workshops: ["Joinery", "Finishing", "Upholstery"],
+  intro: {
+    title: "From the family garage to engineering school",
+    paragraphs: [
+      "I started out as an apprentice mechanic. Today I am finishing my engineering degree at Mines Nancy, with a management degree alongside.",
+      "What I enjoy: understanding how a company works, then building the tools that make its life easier.",
+    ],
   },
   experience: {
     title: "Experience",
     entries: [
-      { period: "2026", title: "Purchasing transformation", place: "Chanel", detail: "Watchmaking & Jewelry, G&F Châtelain" },
-      { period: "2025", title: "R&D engineering intern", place: "Stellantis", detail: "Belchamp" },
-      { period: "2018–2023", title: "Apprentice mechanic", place: "Garage Feneis", detail: "also at Garage André" },
+      { place: "Jaeger-LeCoultre", role: "Production internship", text: "", period: "From 15 March 2027, for 6 months" },
+      {
+        place: "Chanel",
+        role: "Purchasing internship, Watchmaking & Jewelry (G&F Châtelain)",
+        text: "I built a tool that spots at-risk suppliers among about 200, and the dashboards that track spending.",
+        period: "April to August 2026",
+      },
+      {
+        place: "Stellantis",
+        role: "Research and development internship, Belchamp technical centre",
+        text: "I prepared and analysed the tests of a new brake disc.",
+        period: "March to August 2025",
+      },
+      {
+        place: "Garage Feneis",
+        role: "Apprentice mechanic, at the family garage and Garage André",
+        text: "Five years diagnosing and repairing cars, and first prize in the BMW national apprentice competition.",
+        period: "2018 to 2023",
+      },
     ],
   },
   education: {
     title: "Education",
-    entries: [
-      { period: "2024–2027", title: "Engineering degree", place: "Mines Nancy, Industrial Engineering & Materials" },
-      { period: "2026–2027", title: "Master in Management and Business Administration", place: "IAE Nancy, dual degree" },
-      { period: "2023–2024", title: "ATS preparatory class", place: "Lycée Louis Armand, Mulhouse" },
-      { period: "2021–2023", title: "BTS in Automotive Maintenance", place: "Lycée Émile Mathis, Schiltigheim" },
+    main: [
+      {
+        school: "Mines Nancy",
+        degree: "Engineering degree",
+        text: "Industrial engineering and materials: organising production, improving it, choosing the right processes.",
+        period: "2024 to 2027",
+      },
+      {
+        school: "IAE Nancy",
+        degree: "Master in Management and Business Administration",
+        text: "Dual degree: finance, management control, strategy and law.",
+        period: "2026 to 2027",
+      },
     ],
+    before: [
+      { degree: "ATS preparatory class", school: "Lycée Louis Armand, Mulhouse", period: "2023 to 2024" },
+      { degree: "BTS in Automotive Maintenance, apprenticeship", school: "Lycée Émile Mathis, Schiltigheim", period: "2021 to 2023" },
+    ],
+  },
+  projects: {
+    title: "Projects",
+    need: "The need",
+    made: "What I am building",
+    status: "Where it stands",
+    loop: {
+      label: "Fictional example of an order followed by the three tools",
+      note: "Fictional example",
+      steps: [
+        { title: "The quote", text: "A made-to-measure bookcase", value: "40 h", unit: "planned" },
+        { title: "The workshop", text: "Hours logged on a tablet", value: "46 h", unit: "worked" },
+        { title: "The schedule", text: "Room for a new order in March?", value: "Yes", unit: "60 h left" },
+      ],
+    },
+    parts: { camera: "The camera looks for a face", motors: "The motors turn it", computer: "The mini computer decides" },
   },
   tools: {
     title: "My tools",
@@ -102,7 +186,7 @@ const en: Translations = {
     engine: { alt: "Victor leaning over an engine", title: "The family garage", note: "Five years of apprenticeship" },
     under: { alt: "Victor under a lifted car" },
     duo: { alt: "Victor and his teammate in front of the competition car", title: "First prize, BMW Challenge Écoles", note: "As a pair, April 2023" },
-    prize: { alt: "Framed first prize, BTS MV category, B48 engine" },
+    prize: { alt: "Framed first prize, BTS MV category, B48 engine", title: "The BMW trophy", note: "First prize, April 2023" },
     football: { alt: "Victor striking a ball in the Mines Nancy shirt", title: "Football", note: "Mines Nancy" },
     mountain: { alt: "Victor on skis facing the mountains", title: "The mountains" },
     hiking: { alt: "Victor sitting down on a hike", title: "Hiking" },

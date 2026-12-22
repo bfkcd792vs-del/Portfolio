@@ -27,32 +27,32 @@ const Album = () => {
     return () => centre.disconnect();
   }, []);
 
-  const pictures: [string, StaticImageData, Caption][] = [
-    ["g1", engine, t.album.engine],
-    ["g2", under, t.album.under],
-    ["g3", duo, t.album.duo],
-    ["g4", prize, t.album.prize],
-    ["g5", football, t.album.football],
-    ["g6", mountain, t.album.mountain],
-    ["g7", hiking, t.album.hiking],
-    ["g8", photo, t.album.photo],
-  ];
+  const picture = (slot: string, src: StaticImageData, { alt, title, note }: Caption) => (
+    <Reveal as="figure" key={slot} className={slot}>
+      <div className="mat">
+        <Image className="ph" src={src} alt={alt} sizes={slot === "g6" ? "100vw" : "(max-width: 820px) 100vw, 66vw"} />
+      </div>
+      {title && (
+        <figcaption>
+          <span className="m">{title}</span>
+          {note && <span className="soft">{note}</span>}
+        </figcaption>
+      )}
+    </Reveal>
+  );
 
   return (
     <section ref={album} className="album" aria-label={t.faces.life}>
-      {pictures.map(([slot, src, { alt, title, note }]) => (
-        <Reveal as="figure" key={slot} className={slot}>
-          <div className="mat">
-            <Image className="ph" src={src} alt={alt} sizes={slot === "g6" ? "100vw" : "(max-width: 820px) 100vw, 66vw"} />
-          </div>
-          {title && (
-            <figcaption>
-              <span className="m">{title}</span>
-              {note && <span className="soft">{note}</span>}
-            </figcaption>
-          )}
-        </Reveal>
-      ))}
+      {picture("g1", engine, t.album.engine)}
+      <div className="bench">
+        {picture("g2", under, t.album.under)}
+        {picture("g4", prize, t.album.prize)}
+      </div>
+      {picture("g3", duo, t.album.duo)}
+      {picture("g5", football, t.album.football)}
+      {picture("g6", mountain, t.album.mountain)}
+      {picture("g7", hiking, t.album.hiking)}
+      {picture("g8", photo, t.album.photo)}
     </section>
   );
 };

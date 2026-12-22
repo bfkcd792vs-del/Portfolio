@@ -25,7 +25,8 @@
 - `public/assets/CV_Victor_Feneis_EN.pdf` — CV anglais
 
 ## Design
-- Référence : une maison comme Cartier, jamais brut. Nacre, encre brune, bordeaux, filets or pâle (variables dans `site.css`) ; pas de blanc ni de noir purs. Titres Marcellus, texte Hanken Grotesk léger. Très épuré, peu de texte.
+- Référence : une maison comme Cartier, jamais brut. Nacre, encre brune, bordeaux, filets or pâle (variables dans `site.css`) ; pas de blanc ni de noir purs. Titres Marcellus, texte Hanken Grotesk léger. Épuré, mais compréhensible par quelqu'un qui ne connaît ni Victor ni le métier : phrases simples, pas de jargon, un titre visible à chaque section.
+- Ordre : présentation, expériences, formation, projets, outils, contact.
 - Mouvements lents et amortis, liés au défilement ou au geste.
 - Deux faces : Métier (recto) et Passions (verso, `#passions`), la montre se retourne entre les deux.
 - Ne rien écrire sur la disponibilité ou le freelance. Rien de trop personnel.

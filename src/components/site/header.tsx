@@ -28,8 +28,9 @@ const Header = ({ away, dark, selected, face, onTurn }: Props) => {
         <nav aria-label={t.nav.label}>
           {!face && (
             <>
+              <a href="#experiences" onClick={go}>{t.nav.path}</a>
+              <a href="#formation" onClick={go}>{t.nav.education}</a>
               <a href="#projets" onClick={go}>{t.nav.projects}</a>
-              <a href="#parcours" onClick={go}>{t.nav.path}</a>
               <a href="#outils" onClick={go}>{t.nav.tools}</a>
             </>
           )}

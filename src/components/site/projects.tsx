@@ -4,30 +4,23 @@ import projects from "@/data/projects";
 import { useLanguage } from "@/contexts/language";
 import Reveal from "./reveal";
 
-// Exemple fictif : début et durée de chaque affaire, en % de l'horizon
-const JOBS = ["A", "B", "C", "D"];
-const PLAN = [
-  [[0, 22], [23, 25], [49, 26], [76, 24]],
-  [[10, 18], [29, 20], [50, 22], [73, 21]],
-  [[24, 21], [46, 19], [66, 14]],
-];
-
-const LoadPlan = () => {
+/** Le même meuble, suivi du devis au planning. */
+const Loop = () => {
   const { t } = useLanguage();
+  const { label, note, steps } = t.projects.loop;
   return (
-    <div className="load" role="img" aria-label={t.loadPlan.label}>
-      {PLAN.map((jobs, row) => (
-        <div key={row}>
-          {t.loadPlan.workshops[row]}
-          <span>
-            {jobs.map(([left, width], i) => (
-              <i key={i} style={{ left: `${left}%`, width: `${width}%` }}>
-                {JOBS[i]}
-              </i>
-            ))}
-          </span>
-        </div>
-      ))}
+    <div className="loop" role="group" aria-label={label}>
+      <ol>
+        {steps.map(({ title, text, value, unit }) => (
+          <li key={title}>
+            <h4>{title}</h4>
+            <p>{text}</p>
+            <b className="m">{value}</b>
+            <small>{unit}</small>
+          </li>
+        ))}
+      </ol>
+      <small>{note}</small>
     </div>
   );
 };
@@ -64,24 +57,36 @@ const Projects = () => {
 
   return (
     <section ref={list} id="projets" className="works" aria-label={t.nav.projects}>
+      <h2 className="title">{t.projects.title}</h2>
       {projects.map((project) => {
         const text = project[lang];
         return (
           <article key={project.id} className={`work ${project.id}`}>
-            <Reveal className={`scene${project.image && !project.screenshot ? " photo" : ""}`}>
+            <h3>{text.title}</h3>
+            <Reveal className="scene">
               <div className="object">
                 {project.image ? (
-                  <Image src={project.image} alt={text.alt} sizes="(max-width: 820px) 100vw, 66vw" />
+                  <Image src={project.image} alt={text.alt} sizes="(max-width: 820px) 180vw, 62vw" />
                 ) : (
-                  <LoadPlan />
+                  <Loop />
                 )}
               </div>
+              {project.id === "camera" && (
+                <ul className="parts">
+                  <li>{t.projects.parts.camera}</li>
+                  <li>{t.projects.parts.motors}</li>
+                  <li>{t.projects.parts.computer}</li>
+                </ul>
+              )}
             </Reveal>
-            <Reveal className="label">
-              <h2>{text.title}</h2>
-              <p>{text.text}</p>
-              <small>{text.status}</small>
-            </Reveal>
+            <dl>
+              <dt>{t.projects.need}</dt>
+              <dd>{text.need}</dd>
+              <dt>{t.projects.made}</dt>
+              <dd>{text.made}</dd>
+              <dt>{t.projects.status}</dt>
+              <dd>{text.status}</dd>
+            </dl>
           </article>
         );
       })}
