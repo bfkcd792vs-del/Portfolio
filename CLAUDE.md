@@ -16,7 +16,7 @@
 - `src/locales/index.ts` — toutes les autres traductions FR/EN
 - `src/contexts/language.tsx` — contexte de langue (défaut : FR)
 - `src/components/site/` — la page : `site.tsx` (montre, défilement, retournement), en-tête, sections, curseur
-- `src/lib/watch/create-watch.js` — montre squelette 3D (three.js)
+- `src/lib/watch/create-watch.js` — montre squelette 3D (three.js), d'après la Reverso Tribute Chronograph ; jamais de logo ni de nom de marque
 - `src/lib/scroll.ts` — défilement amorti (Lenis), à utiliser pour aller à une section
 - `src/lib/keyboard.ts` — clavier 3D (Spline)
 - `src/app/site.css` — styles du site

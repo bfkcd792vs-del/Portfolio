@@ -65,11 +65,11 @@ const Site = () => {
       scrollTo(0, true);
       watch.current?.explode(0);
       watch.current?.flip(to);
-      await wait(900);
+      await wait(1500);
       setFace(to);
       setTurning(false);
       window.history.replaceState(null, "", to ? LIFE_HASH : window.location.pathname);
-      await wait(950);
+      await wait(800);
       busy.current = false;
       onScroll();
     },
