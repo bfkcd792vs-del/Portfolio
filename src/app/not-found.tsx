@@ -1,16 +1,17 @@
-import NyanCat from "@/components/nyan-cat";
-import { cn } from "@/lib/utils";
-import Spline from "@splinetool/react-spline";
-import { Application } from "@splinetool/runtime";
-import React, { Suspense } from "react";
+"use client";
+
+import Link from "next/link";
+import { useLanguage } from "@/contexts/language";
 
 const NotFoundPage = () => {
+  const { t } = useLanguage();
   return (
-    <>
-      <Suspense fallback={<div>Loading...</div>}>
-        <Spline scene="/assets/404.spline" style={{ height: "100vh" }} />
-      </Suspense>
-    </>
+    <main className="lost">
+      <h1>{t.notFound.title}</h1>
+      <Link className="l" href="/">
+        {t.notFound.back}
+      </Link>
+    </main>
   );
 };
 

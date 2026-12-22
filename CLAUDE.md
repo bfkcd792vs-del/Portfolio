@@ -6,32 +6,27 @@
 - GitHub : https://github.com/bfkcd792vs-del/Portfolio
 
 ## Stack
-- Next.js 14 App Router, TypeScript, Tailwind CSS, shadcn/ui, Framer Motion, Spline (3D)
+- Next.js 14 App Router, TypeScript, Tailwind CSS, shadcn/ui, three.js (montre 3D), Spline (clavier 3D)
 - Déploiement : Vercel (auto-deploy sur push GitHub)
 
 ## Fichiers clés
 - `src/data/config.ts` — infos personnelles (email, LinkedIn, nom)
-- `src/data/constants.ts` — expériences et compétences
-- `src/data/projects.tsx` — projets (vide pour l'instant, à remplir)
-- `src/locales/index.ts` — toutes les traductions FR/EN
+- `src/data/constants.ts` — outils (SKILLS, clés = noms des touches dans la scène Spline)
+- `src/data/projects.ts` — projets (textes courts FR/EN, image)
+- `src/locales/index.ts` — toutes les autres traductions FR/EN
 - `src/contexts/language.tsx` — contexte de langue (défaut : FR)
-- `src/components/sections/hero.tsx` — page d'accueil
-- `src/components/header/header.tsx` — header avec switcher FR/EN
+- `src/components/site/` — la page : `site.tsx` (montre, défilement, retournement), en-tête, sections, curseur
+- `src/lib/watch/create-watch.js` — montre squelette 3D (three.js)
+- `src/lib/keyboard.ts` — clavier 3D (Spline)
+- `src/app/site.css` — styles du site
+- `public/assets/photos/` — photos des passions, `gravure.jpg` = photo gravée au dos de la montre
 - `public/assets/CV_Victor_Feneis_FR.pdf` — CV français
 - `public/assets/CV_Victor_Feneis_EN.pdf` — CV anglais
 
-## Ce qui est fait
-- Switcher FR/EN en haut à droite (tout le site se traduit)
-- Boutons CV (téléchargement direct FR) et Resume (EN) dans le hero
-- Section expérience avec Chanel, Stellantis, Garage Feneis
-- Section compétences avec le clavier 3D Spline
-- Formulaire de contact
-- Suppression : menu hamburger, GitHub stars, blog, newsletter, chat Discord-like
-- Git email configuré : victor.feneis@gmail.com
-
-## À faire
-- Ajouter les projets personnels dans `src/data/projects.tsx`
-- (optionnel) Ajouter une section formation/éducation
+## Design
+- Blanc, noir, acier. Titres Marcellus, texte Hanken Grotesk. Très épuré, peu de texte.
+- Deux faces : Métier (recto) et Passions (verso, `#passions`), la montre se retourne entre les deux.
+- Ne rien écrire sur la disponibilité ou le freelance. Rien de trop personnel.
 
 ## Commandes utiles
 ```bash

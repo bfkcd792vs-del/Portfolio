@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
-import { Inter, Archivo_Black, JetBrains_Mono } from "next/font/google";
+import { Hanken_Grotesk, Marcellus } from "next/font/google";
 import "./globals.css";
+import "./site.css";
 import { config } from "@/data/config";
 
-import Header from "@/components/header/header";
-import Footer from "@/components/footer/footer";
 import Script from "next/script";
-import AppOverlays from "@/components/app-overlays";
-import { Providers } from "@/components/providers";
+import { LanguageProvider } from "@/contexts/language";
 import { Analytics } from "@vercel/analytics/react";
 
 // Données structurées pour Google (fiche personne)
@@ -50,8 +48,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: config.ogImg,
-        width: 800,
-        height: 600,
+        width: 1200,
+        height: 630,
         alt: "Portfolio preview",
       },
     ],
@@ -69,20 +67,15 @@ export const metadata: Metadata = {
   },
 };
 
-const inter = Inter({
+const hanken = Hanken_Grotesk({
   subsets: ["latin"],
   variable: "--font-sans",
 });
 
-const archivoBlack = Archivo_Black({
+const marcellus = Marcellus({
   subsets: ["latin"],
   weight: "400",
   variable: "--font-display",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
 });
 
 export default function RootLayout({
@@ -91,7 +84,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="fr" className={[inter.variable, archivoBlack.variable, jetbrainsMono.variable].join(" ")} suppressHydrationWarning>
+    <html lang="fr" className={`${hanken.variable} ${marcellus.variable}`}>
       <head>
         <Script
           defer
@@ -104,12 +97,7 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <Providers>
-          <Header />
-          {children}
-          <Footer />
-          <AppOverlays />
-        </Providers>
+        <LanguageProvider>{children}</LanguageProvider>
         <Analytics />
       </body>
     </html>

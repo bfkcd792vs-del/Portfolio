@@ -8,20 +8,19 @@ Personal portfolio built with Next.js, presenting my background in industrial en
 
 - Next.js 14 (App Router)
 - React / TypeScript
-- Framer Motion
+- three.js (3D watch)
 - Tailwind CSS / shadcn/ui
-- Spline (3D elements)
+- Spline (3D keyboard)
 - Vercel (deployment)
 
 ---
 
 ## Sections
 
-- **Hero** — introduction and contact links
-- **Projects** — personal and academic projects
-- **Experience** — internships and professional background
-- **Skills** — tools and technologies
-- **Contact** — contact form
+The site has two sides, joined by a 3D skeleton watch that turns over:
+
+- **Work** — projects, experience and education, tools (3D keyboard), contact
+- **Passions** — photo album
 
 ---
 
