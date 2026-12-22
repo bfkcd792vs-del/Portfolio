@@ -44,11 +44,14 @@ const Album = () => {
   return (
     <section ref={album} className="album" aria-label={t.faces.life}>
       {picture("g1", engine, t.album.engine)}
-      <div className="bench">
-        {picture("g2", under, t.album.under)}
+      {picture("g2", under, t.album.under)}
+      <div className="award">
+        <Reveal as="h2" className="title">
+          {t.album.award}
+        </Reveal>
+        {picture("g3", duo, t.album.duo)}
         {picture("g4", prize, t.album.prize)}
       </div>
-      {picture("g3", duo, t.album.duo)}
       {picture("g5", football, t.album.football)}
       {picture("g6", mountain, t.album.mountain)}
       {picture("g7", hiking, t.album.hiking)}
